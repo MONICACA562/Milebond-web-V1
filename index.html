@@ -796,8 +796,10 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
 .m21 .hero h1 span{display:block}
 .m21 .hero h1 span:last-child{text-wrap:pretty}
 .m21 .hero h1 em{font-style:italic;color:#ffa55b}
-.m21 .hero p.lede{font-size:18px;color:#fff3d6;max-width:660px;margin-bottom:12px;line-height:1.6}
-.m21 .hero .hero-audience{font-size:13px;color:rgba(255,243,214,.78);margin:0 0 28px;letter-spacing:.01em}
+.m21 .hero-lede{max-width:700px;margin:0 0 28px}
+.m21 .hero-lede p{font-size:18px;line-height:1.62;color:#fff3d6;margin:0 0 12px}
+.m21 .hero-lede p:last-child{font-size:15px;line-height:1.6;color:rgba(255,243,214,.78);margin:0}
+.m21 .hero-lede strong{color:#fff;font-weight:700}
 .m21 .hero p.answer{font-size:15.5px;color:#fff3d6;max-width:660px;line-height:1.65;margin:0 0 20px;padding-left:14px;border-left:2px solid #ffa55b}
 .m21 .hero p.citation-blurb{font-size:17px;color:#fff3d6;max-width:660px;line-height:1.65;margin:0 0 18px;padding-left:14px;border-left:3px solid #ffa55b;font-weight:500}
 .m21 .hero .btn-primary{background:#ff6000;color:#fff}
@@ -963,6 +965,9 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
 @media (max-width:700px){
   .m21 .hero{padding:48px 0 40px}
   .m21 .hero h1{font-size:clamp(22px,6.9vw,34px)}
+  .m21 .hero-lede{margin-bottom:22px}
+  .m21 .hero-lede p{font-size:16px;line-height:1.58;margin-bottom:10px}
+  .m21 .hero-lede p:last-child{font-size:14px}
   .m21 .hero-scenarios{padding-top:26px}
   .m21 .hero-scenarios h2{font-size:22px}
   .m21 .scenario-list{grid-template-columns:1fr;gap:12px}
@@ -1349,8 +1354,11 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
       <div class="hero-copy">
         <div class="eyebrow">China Sourcing &amp; Procurement Partner</div>
         <h1><span>Custom Products.</span><span>Flexible MOQs.</span><span>Reliable China Sourcing.</span></h1>
-        <p class="lede">From individual product sourcing and bulk procurement to customized products and multi-supplier orders, Milebond helps businesses source, manage and prepare products in China.</p>
-        <p class="hero-audience">For brands, importers, wholesalers and distributors.</p>
+        <div class="hero-lede">
+          <p>From <strong>individual product sourcing and bulk procurement</strong> to <strong>custom product development</strong>, <strong>existing supplier coordination and multi-supplier orders</strong>, Milebond helps businesses manage their China sourcing requirements with one coordinated team.</p>
+          <p>We bring together <strong>product sourcing, supplier management, order follow-up, quality inspection, warehousing, kitting and consolidated shipping</strong> — supporting everything from <strong>single-product purchases and repeat bulk orders</strong> to customized products sourced from multiple factories.</p>
+          <p>For <strong>brands</strong>, <strong>importers</strong>, <strong>wholesalers and distributors</strong> looking for a reliable sourcing and procurement partner in China.</p>
+        </div>
         <div class="hero-ctas">
           <a href="mailto:info@milebond.com?subject=Quote%20Request%20-%20Milebond" class="btn btn-primary">Request a Sourcing Quote</a>
           <a href="/services/kitting-assembly" class="btn btn-ghost">Explore Warehousing &amp; Kitting</a>
