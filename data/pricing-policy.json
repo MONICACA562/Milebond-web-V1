@@ -1,96 +1,168 @@
 {
-  "version": "2026-11-24",
+  "version": "2026-12-01",
   "status": "approved-for-public-use-except-items-marked-pending",
   "currency": "USD",
   "quotation_policy": {
     "basis": "itemized",
-    "separate_lines": ["product_cost", "service_fee", "additional_services", "third_party_costs"],
+    "separate_lines": [
+      "product_cost",
+      "customization_cost",
+      "china_inland_cost",
+      "service_fee",
+      "sample_and_sample_delivery",
+      "international_freight_or_ddp",
+      "third_party_costs"
+    ],
     "confirmation": "All applicable fees are explained and confirmed before an order is placed.",
     "status": "approved"
   },
-  "standard_service_fee": {
-    "amount": "USD 50",
-    "unit": "per_order",
-    "charging_unit_note": "Charged per order, not separately for each SKU, supplier, component or carton.",
-    "large_order_note": "Service fees may be adjusted for large-value or operationally complex orders based on order value and additional coordination requirements. Any adjustment is communicated and agreed before the order proceeds.",
-    "status": "approved"
+  "fee_models": {
+    "order_management": {
+      "fee": "3%–4%",
+      "minimum": "USD 50 per order",
+      "applies_to": "Buyers who already have suppliers and need agreed China-side order coordination.",
+      "charging_unit_note": "Charged on the agreed order basis, not automatically repeated for every SKU or supplier.",
+      "calculation_note": "Order Management is calculated separately from Full Sourcing. The two models are not combined in one calculation.",
+      "rate_confirmation": "The applicable rate is confirmed in the quotation.",
+      "status": "approved"
+    },
+    "full_sourcing": {
+      "fee_tiers": [
+        { "fob_order_value": "Below USD 5,000", "rate": "8%" },
+        { "fob_order_value": "USD 5,000–25,000", "rate": "6%" },
+        { "fob_order_value": "Above USD 25,000", "rate": "4%" }
+      ],
+      "minimum": "USD 80 per order",
+      "commission_base": "FOB product value",
+      "excluded_from_commission_base": [
+        "international_freight",
+        "duties",
+        "destination_taxes",
+        "ddp_third_party_costs",
+        "third_party_laboratory_testing",
+        "other_separately_listed_non_product_costs"
+      ],
+      "charging_unit_note": "Commission is charged per order, not separately for each SKU.",
+      "rate_confirmation": "The applicable rate for an order is confirmed in the quotation.",
+      "status": "approved"
+    },
+    "oem_private_label": {
+      "fee": "8%–10%",
+      "applies_to": "OEM, private label and custom product projects.",
+      "scope": "Custom product and private-label development with factory coordination; MOQ confirmed per product.",
+      "separate": [
+        "tooling",
+        "molds",
+        "samples",
+        "logo_setup",
+        "artwork_setup",
+        "special_packaging",
+        "third_party_actual_costs"
+      ],
+      "status": "approved"
+    },
+    "on_demand_services": {
+      "pricing": "Project-based quotation",
+      "applies_to": "Factory audits, samples, warehousing, kitting and assembly, special inspection and other additional requirements.",
+      "status": "approved"
+    }
   },
-  "order_management_policy": {
-    "scope": "Supplier follow-up, quotation comparison, sample coordination, inspection coordination, receiving and consolidation coordination, repeat-order follow-up.",
-    "fee": "USD 50 per order",
-    "ownership_note": "Customer and Milebond agree in writing whether the customer buys directly or Milebond coordinates purchasing. Coordinating a purchase does not by itself make Milebond the legal owner of the goods.",
-    "status": "approved"
+  "published_service_prices": {
+    "factory_audit": {
+      "zhejiang": "USD 200",
+      "guangdong": "USD 300",
+      "note": "No per-day rate applies to the published audit fee.",
+      "status": "approved"
+    },
+    "samples": {
+      "pricing": "Actual purchase cost",
+      "refund_condition": "Refundable when a qualifying order reaches USD 3,000.",
+      "note": "No additional refund timing or refund ratio is published.",
+      "status": "approved"
+    },
+    "warehousing": {
+      "pricing": "Based on storage duration, occupied space and additional handling",
+      "free_storage_days": null,
+      "note": "No fixed free-storage period is promised.",
+      "status": "approved"
+    },
+    "kitting_assembly": {
+      "pricing": "Quoted according to actual project scope",
+      "note": "No fixed unit price or minimum quantity is published.",
+      "status": "approved"
+    },
+    "special_inspection_testing": {
+      "pricing": "Separately quoted",
+      "status": "approved"
+    },
+    "tooling_molds": {
+      "pricing": "Based on actual project requirements",
+      "status": "approved"
+    },
+    "international_freight_ddp": {
+      "pricing": "Separately quoted according to destination and shipment",
+      "status": "approved"
+    }
   },
-  "full_sourcing_policy": {
-    "scope": "Supplier search, factory selection, quotation comparison, price negotiation, sample coordination and order follow-up.",
-    "fee": "USD 50 per order",
-    "status": "approved"
-  },
-  "oem_policy": {
-    "scope": "Private label and OEM development with MOQ confirmed per product, including sampling, tooling coordination and production hand-off.",
-    "fee": "USD 50 per order",
-    "separate": ["tooling", "molds", "certification", "freight"],
-    "status": "approved"
-  },
-  "standalone_service_policy": {
-    "applies_to": ["factory_audit", "quality_inspection", "kitting", "warehousing", "ddp_shipping"],
-    "fee": "Quoted per confirmed project scope",
-    "status": "approved"
-  },
-  "kitting_policy": {
-    "assembly_fee": "Quoted per set, based on component count, sub-assembly steps and packing complexity.",
-    "minimum": "Custom kitting starts at 50 sets.",
-    "sourcing_fee": "USD 50 per order where Milebond sources components; not charged per component.",
-    "no_double_charge": "A step already included in the agreed kitting quote is not charged again unless the work exceeds the agreed scope.",
-    "separate": ["packaging_material_at_cost", "extra_labeling", "extended_storage"],
-    "status": "approved"
-  },
-  "warehouse_policy": {
-    "location": "1,000+ sqm warehouse in the Yiwu-Jinhua area",
-    "free_storage_days": 20,
-    "free_storage_basis": "calendar_days",
-    "free_storage_clock_start": "When the goods are received and checked into the warehouse.",
-    "free_storage_eligibility": "Orders being consolidated for one shipment.",
-    "after_free_period": "Storage is quoted by CBM, pallet or carton as agreed and approved before it accrues.",
-    "long_term_storage": "Quoted separately.",
+  "included_in_service_fee": [
+    "Applicable sourcing or order management service fee.",
+    "Work agreed within the confirmed service scope.",
+    "Standard QC report included with every managed order."
+  ],
+  "separately_quoted_costs": [
+    "Product purchasing costs.",
+    "Special testing and third-party inspection.",
+    "Factory audit.",
+    "Samples and sample delivery.",
+    "Tooling, molds and custom setup.",
+    "Kitting and assembly when outside the agreed service scope.",
+    "Warehousing and additional handling.",
+    "International freight, duties and destination taxes.",
+    "DDP and other third-party expenses."
+  ],
+  "quality_policy": {
+    "report": "QC report included with every managed order.",
+    "first_order": "100% full inspection.",
+    "repeat_order": "AQL 2.5.",
+    "scope_limit": "A QC report does not replace legally required testing, certification or conformity assessment.",
+    "additional_charges": "Special testing and third-party laboratory services are charged separately.",
     "status": "approved"
   },
   "conditional_fee_policy": {
-    "principle": "Quoted for written approval before the work starts. No conditional fee is applied silently.",
+    "principle": "Any additional charge must be explained and approved before the additional work begins. Changes to the agreed project scope may require a revised quotation.",
     "triggers": [
-      "additional_suppliers",
-      "additional_skus",
-      "split_purchase_orders",
-      "partial_shipments",
-      "urgent_handling",
-      "re_inspection",
-      "extended_storage",
+      "additional_suppliers_or_sourcing_requirements",
+      "additional_inspection_or_re_inspection",
+      "custom_packaging_tooling_or_logo_setup",
       "additional_warehouse_handling",
-      "supplier_replacement",
-      "additional_sample_rounds",
-      "specification_changes"
+      "kitting_or_assembly_beyond_agreed_scope",
+      "special_testing_or_third_party_services",
+      "changes_in_product_specifications_or_shipment_requirements"
     ],
     "amounts": "pending_owner_approval",
     "status": "approved_as_policy"
   },
   "third_party_cost_policy": {
-    "passed_through": ["freight", "duty", "taxes", "testing", "certification", "tooling", "molds"],
+    "passed_through": [
+      "international_freight",
+      "duties",
+      "destination_taxes",
+      "ddp_third_party_costs",
+      "testing",
+      "certification",
+      "tooling",
+      "molds"
+    ],
     "presentation": "Separate lines with the supporting document set agreed for the project.",
     "status": "approved"
   },
   "repeat_order_policy": {
     "definition": "Same supplier, same specification and same BOM.",
-    "fee": "Standard USD 50 per order applies; no separate repeat-order fee.",
+    "fee": "pending_owner_approval",
+    "fee_note": "No fixed repeat-order fee is published. The applicable fee model confirmed in the quotation applies.",
     "supplier_change": "Treated as a new sourcing project.",
     "new_sampling_or_negotiation": "Quoted separately.",
-    "status": "approved"
-  },
-  "quality_policy": {
-    "report": "QC report included with every managed order.",
-    "first_order": "100% inspection according to agreed product and inspection requirements.",
-    "repeat_order": "Agreed sampling or AQL inspection; AQL 2.5 only where confirmed as the applicable repeat-order standard.",
-    "additional_charges": "Additional specialized inspections, laboratory testing, third-party testing or other testing beyond the agreed scope may incur separate charges.",
-    "status": "approved"
+    "status": "partially_pending"
   },
   "modified_order_policy": {
     "minor_pre_production": "Coordinated within the confirmed scope.",

@@ -1,18 +1,30 @@
 {
-  "version": "2026-11-24",
+  "version": "2026-12-01",
   "policy_source": "/data/pricing-policy.json",
   "STANDARDIZED_PRICING_COPY": {
-    "standard_service_fee": {
-      "text": "Our standard service fee is USD 50 per order. Additional services are quoted separately according to the actual scope of work.",
-      "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/services/order-management", "/faq", "/index"]
+    "fee_models_overview": {
+      "text": "Milebond charges Order Management at 3%–4% with a minimum of USD 50 per order, Full Sourcing at 8%, 6% or 4% of FOB product value with a minimum of USD 80 per order, and OEM / Private Label at 8%–10%. Additional services are quoted separately according to the actual scope of work.",
+      "used_on": ["/services/sourcing-fees-pricing", "/all-services"]
+    },
+    "order_management_fee": {
+      "text": "Order Management is charged at 3%–4%, with a minimum fee of USD 50 per order. The applicable rate is confirmed in the quotation.",
+      "used_on": ["/services/sourcing-fees-pricing", "/services/order-management", "/all-services"]
+    },
+    "full_sourcing_fee": {
+      "text": "Full Sourcing uses an 8%, 6% or 4% commission rate based on FOB order value, with a minimum fee of USD 80 per order. The commission base is FOB product value, excluding international freight, duties, destination taxes and separately listed third-party expenses.",
+      "used_on": ["/services/sourcing-fees-pricing", "/services/product-sourcing", "/all-services"]
+    },
+    "oem_private_label_fee": {
+      "text": "OEM and Private Label projects are charged at 8%–10%. Tooling, samples, logo setup and other actual production expenses are listed separately.",
+      "used_on": ["/services/sourcing-fees-pricing", "/services/private-label-oem", "/all-services"]
+    },
+    "on_demand_services_fee": {
+      "text": "Factory audits, samples, warehousing, kitting and assembly, special inspection and other additional services are quoted according to the actual project scope. The published factory audit fee is USD 200 in Zhejiang and USD 300 in Guangdong.",
+      "used_on": ["/services/sourcing-fees-pricing", "/services/supplier-verification-factory-audit", "/all-services"]
     },
     "charging_unit": {
-      "text": "The standard service fee is charged per order, not separately for each SKU or supplier.",
-      "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/services/order-management", "/faq"]
-    },
-    "large_order_disclosure": {
-      "text": "Service fees may be adjusted for large-value or operationally complex orders based on order value and additional coordination requirements. Any adjustment is communicated and agreed before the order proceeds.",
-      "used_on": ["/services/sourcing-fees-pricing", "/services/order-management"]
+      "text": "The applicable service fee is charged on the agreed order basis, not automatically repeated for every SKU or supplier.",
+      "used_on": ["/services/sourcing-fees-pricing", "/services/order-management", "/all-services", "/faq"]
     },
     "quotation_description": {
       "text": "We provide itemized quotations that distinguish product costs, Milebond service fees, and applicable additional expenses. Supplier quotation details and supporting price information can be shared subject to supplier confidentiality, project arrangements, and applicable agreements.",
@@ -35,7 +47,7 @@
       "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/faq"]
     },
     "conditional_fee_disclosure": {
-      "text": "Conditional fees — additional suppliers, extra inspection rounds, urgent handling, extended storage, specification changes or additional warehouse handling — are quoted for your written approval before they are incurred.",
+      "text": "Additional costs may apply when the confirmed project scope changes or when extra services are requested. Any additional charge must be explained and approved before the additional work begins. Changes to the agreed project scope may require a revised quotation.",
       "used_on": ["/all-services", "/services/sourcing-fees-pricing"]
     },
     "factory_price_disclosure": {
@@ -43,7 +55,7 @@
       "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/services/product-sourcing", "/services/private-label-oem", "/services/kitting-assembly", "/products/home-kitchen/stainless-steel-utensils", "/products/home-kitchen/glassware-drinkware"]
     },
     "third_party_cost_disclosure": {
-      "text": "International freight, destination duty and taxes, third-party testing and certification, tooling and mold costs, and courier or warehouse charges incurred outside our service scope are itemized separately from the service fee.",
+      "text": "International freight, duties, destination taxes, DDP third-party costs, third-party testing and certification, tooling and mold costs, and courier or warehouse charges incurred outside our service scope are itemized separately from the service fee.",
       "used_on": ["/all-services", "/services/sourcing-fees-pricing"]
     },
     "fee_approval_statement": {
@@ -51,19 +63,19 @@
       "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/faq", "/index"]
     },
     "repeat_order_disclosure": {
-      "text": "A repeat order keeps the same supplier, specification and BOM, and the standard USD 50 per order service fee applies. There is no separate repeat-order fee. If the supplier changes, or new sampling and negotiation are required, it is treated as a new sourcing project.",
+      "text": "A repeat order keeps the same supplier, specification and BOM and is priced under the applicable fee model confirmed in the quotation. If the supplier changes, or new sampling and negotiation are required, it is treated as a new sourcing project.",
       "used_on": ["/all-services", "/services/sourcing-fees-pricing"]
     },
     "storage_disclosure": {
-      "text": "20 calendar days free for consolidation, starting when the goods are received and checked into our Jinhua warehouse. After 20 days, storage is quoted by CBM, pallet or carton as agreed and approved before it accrues. Long-term or special storage is quoted separately.",
+      "text": "Warehousing is quoted according to storage duration, occupied space and additional handling. No fixed free-storage period is promised, and long-term or special storage is quoted separately.",
       "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/services/warehousing-shipping"]
     },
     "kitting_fee_disclosure": {
-      "text": "Assembly is quoted per set, based on component count, sub-assembly steps and packing complexity; custom kitting starts at 50 sets. Where Milebond sources components, the standard USD 50 per order service fee applies; it is not charged per component. Work already included in the agreed kitting quote is not charged again.",
+      "text": "Kitting and assembly is quoted according to the actual project scope. No fixed unit price or minimum quantity is published.",
       "used_on": ["/all-services", "/services/sourcing-fees-pricing", "/services/kitting-assembly"]
     },
     "quality_report_disclosure": {
-      "text": "QC report included with every managed order. Inspection scope depends on product type, order requirements and the agreed quality control plan. Additional specialized inspections, laboratory testing or third-party testing may incur separate charges.",
+      "text": "A QC report is included with every managed order. First orders follow 100% full inspection; repeat orders follow AQL 2.5. Special testing and third-party laboratory services are charged separately. A QC report does not replace legally required testing, certification or conformity assessment.",
       "used_on": ["/services/quality-control", "/services/sourcing-fees-pricing", "/services/order-management"]
     }
   }
