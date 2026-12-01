@@ -1907,6 +1907,8 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
     <!-- desktop nav (md+) -->
     <ul class="nav-desktop hidden md:flex items-center gap-0.5 xl:gap-2 text-[15px] xl:text-base font-semibold text-brandgray-600">
 
+      <li class="nav-home"><a href="/" class="px-2 py-2 xl:px-3 hover:text-amber transition-colors">Home</a></li>
+
       <!-- Services mega menu -->
       <li class="services-mega">
         <a href="/all-services" class="mega-trigger px-2 py-2 xl:px-3 hover:text-amber transition-colors text-brandgray-600 font-semibold" aria-haspopup="true" aria-expanded="false" aria-controls="navServicesPanel">
@@ -2016,7 +2018,7 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
           </div>
         </div>
       </li>
-      <li><a href="/faq" class="px-2 py-2 xl:px-3 hover:text-amber transition-colors">FAQ</a></li>
+      <li><a href="/faq" class="px-2 py-2 xl:px-3 hover:text-amber transition-colors nav-active" aria-current="page">FAQ</a></li>
 <li class="mb-lang-desktop" data-mb-lang-switcher data-label="Language" data-hint="This page is not available in German yet – the link opens the German home page."></li>
     </ul>
 
@@ -2040,6 +2042,8 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
   <!-- mobile drawer -->
   <div id="mobileMenu" class="mobile-menu nav-drawer md:hidden border-t border-brandgray-100 bg-white">
     <ul class="px-5 py-4 flex flex-col gap-1 text-brandgray-700">
+
+      <li class="nav-home"><a href="/" class="block px-3 py-3 rounded-lg hover:bg-brandgray-50 font-semibold">Home</a></li>
 
       <!-- Services accordion -->
       <li class="mobile-services" id="mobileServices">
@@ -2122,7 +2126,7 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
         </div>
       </li>
 
-      <li><a href="/faq" class="block px-3 py-3 rounded-lg hover:bg-brandgray-50 font-semibold">FAQ</a></li>
+      <li><a href="/faq" class="block px-3 py-3 rounded-lg hover:bg-brandgray-50 font-semibold nav-active" aria-current="page">FAQ</a></li>
 
       <li class="pt-3 mt-2 border-t border-brandgray-100">
 <div class="mb-lang-mobile" data-mb-lang-switcher data-label="Language" data-hint="This page is not available in German yet – the link opens the German home page."></div>

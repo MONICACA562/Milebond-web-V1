@@ -285,6 +285,18 @@ section.bg-navy [class*="border-white/"] {
   color: #FF6000;
 }
 
+/* Navigation: current-section state (Home · Services · Solutions · Products · Blog · Tools · About · FAQ) */
+#navbar .nav-active,
+#navbar .nav-active:hover,
+#navbar .mobile-services > .ms-head.nav-active {
+  color: #FF6000 !important;
+}
+
+#navbar .nav-active .mega-chevron,
+#navbar .nav-active .ms-chevron {
+  color: #FF6000;
+}
+
 /* ---------- Footer ---------- */
 footer,
 .footer {

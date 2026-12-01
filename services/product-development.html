@@ -951,9 +951,11 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
     <!-- desktop nav (md+) -->
     <ul class="nav-desktop hidden md:flex items-center gap-0.5 xl:gap-2 text-[15px] xl:text-base font-semibold text-brandgray-600">
 
+      <li class="nav-home"><a href="/" class="px-2 py-2 xl:px-3 hover:text-amber transition-colors">Home</a></li>
+
       <!-- Services mega menu -->
       <li class="services-mega">
-        <a href="/all-services" class="mega-trigger px-2 py-2 xl:px-3 hover:text-amber transition-colors text-brandgray-600 font-semibold" aria-haspopup="true" aria-expanded="false" aria-controls="navServicesPanel">
+        <a href="/all-services" class="mega-trigger px-2 py-2 xl:px-3 hover:text-amber transition-colors text-brandgray-600 font-semibold nav-active" aria-current="page" aria-haspopup="true" aria-expanded="false" aria-controls="navServicesPanel">
           Services
           <svg xmlns="http://www.w3.org/2000/svg" class="mega-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </a>
@@ -1085,9 +1087,11 @@ nav,nav a,nav button,nav span,.mega-title,.mega-desc,.mobile-services,.mobile-se
   <div id="mobileMenu" class="mobile-menu nav-drawer md:hidden border-t border-brandgray-100 bg-white">
     <ul class="px-5 py-4 flex flex-col gap-1 text-brandgray-700">
 
+      <li class="nav-home"><a href="/" class="block px-3 py-3 rounded-lg hover:bg-brandgray-50 font-semibold">Home</a></li>
+
       <!-- Services accordion -->
       <li class="mobile-services" id="mobileServices">
-        <button type="button" class="ms-head px-3" aria-expanded="false" aria-controls="mobileServicesBody">
+        <button type="button" class="ms-head px-3 nav-active" aria-current="page" aria-expanded="false" aria-controls="mobileServicesBody">
           Services
           <svg xmlns="http://www.w3.org/2000/svg" class="ms-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
