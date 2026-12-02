@@ -185,7 +185,7 @@ button{cursor:pointer;font-family:inherit;border:none;background:none}
 .footer-bottom a:hover{color:var(--orange)}
 
 /* RESPONSIVE */
-@media(1024px){
+@media(max-width:1024px){
   .hero h1{font-size:38px}
   .intro-grid{grid-template-columns:1fr;gap:40px}
   .hot-grid{grid-template-columns:repeat(2,1fr)}
@@ -193,7 +193,7 @@ button{cursor:pointer;font-family:inherit;border:none;background:none}
   .footer-grid{grid-template-columns:repeat(2,1fr)}
   .nav-menu{gap:20px}
 }
-@media(768px){
+@media(max-width:768px){
   .nav-menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:24px;flex-direction:column;gap:16px;box-shadow:var(--shadow-lg);z-index:999}
   /* Mobile dropdown toggle */
   .nav-menu .nav-dropdown .dropdown-menu{
