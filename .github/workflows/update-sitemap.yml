@@ -1,11 +1,10 @@
-name: Update Sitemap
+name: Update Sitemap (manual)
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: '0 18 * * *'   # 每天 UTC 18:00（北京时间凌晨 2 点）自动跑一次
-  workflow_dispatch:        # 也支持手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   update-sitemap:
@@ -14,7 +13,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           # Full history: lastmod is taken from each file's last commit date.
           # A shallow clone (default depth 1) makes `git log -1 -- <file>` empty
           # for every file not touched by HEAD, so all URLs fall back to today.
@@ -126,14 +124,14 @@ jobs:
           EOF
           python3 generate_sitemap.py
 
-      - name: Commit sitemap.xml if changed
+      - name: Upload generated sitemap
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitemap
+          path: sitemap.xml
+
+      - name: Report manual review requirement
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml
-          if git diff --staged --quiet; then
-            echo "No changes to sitemap.xml"
-          else
-            git commit -m "chore: auto-update sitemap.xml"
-            git push
-          fi
+          echo "Branch protection blocks direct pushes to main." >> "$GITHUB_STEP_SUMMARY"
+          echo "Download the sitemap artifact, review the diff, and commit it through a pull request." >> "$GITHUB_STEP_SUMMARY"
+          git --no-pager diff -- sitemap.xml || true
