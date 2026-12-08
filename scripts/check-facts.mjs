@@ -171,7 +171,9 @@ const claimRules = [
   { id: 'USD 100 sourcing minimum', re: /(?<![$\d])(?:USD\s?|\$)\s?100(?![\d,])[^.<]{0,50}(minimum|min\b)|(minimum|min\b)[^.<]{0,50}(?:USD\s?|\$)\s?100(?![\d,])/i },
   { id: '20-day free storage promise', re: /20[-\s]?(?:calendar\s*)?days?\s+(?:of\s+)?free|free[^.<]{0,30}20[-\s]?(?:calendar\s*)?days?|20[-\s]?day\s+free|20\s+free\s+consolidation/i },
   { id: 'unqualified 15-day free storage', re: /15[-\s]?(?:calendar\s*)?days?[^.<]{0,50}free|free[^.<]{0,50}15[-\s]?(?:calendar\s*)?days?/i },
-  { id: 'universal one-carton MOQ', re: /(all|every)\s+(products?|items?|orders?)[^.<]{0,60}carton|(one|1)\s*carton[^.<]{0,40}(all|every)/i },
+  { id: 'universal one-carton MOQ', re: /(all|every|any)\s+(products?|items?|orders?)[^.<]{0,60}carton|(one|1)\s*carton[^.<]{0,40}(all|every)/i },
+  { id: 'carton-based MOQ guarantee', re: /\b(one|1)[-\s]carton\s+MOQ|MOQ[^.<]{0,20}(one|1)[-\s]carton/i },
+  { id: 'first/single-carton MOQ guarantee', re: /(from|starting from|start from|start at)[^.<]{0,20}(the\s+)?(very\s+)?(first|one|1|single)[^.<]{0,10}carton/i },
   { id: 'universal custom MOQ', re: /(all|every)[^.<]{0,80}(custom|customi[sz]|OEM)[^.<]{0,50}(100|100-piece|100 pcs)/i },
   { id: 'first-order AQL contradiction', re: /first[-\s]?order[^.<]{0,60}AQL/i, excludes: /100\s*%|repeat/i }
 ];
@@ -201,6 +203,36 @@ files.forEach(file => {
         warn(`HISTORICAL/COMPETITOR REFERENCE — ${rule.id} at ${where} — "${snippet}" — verify it is not Milebond's current policy`);
       }
     });
+  });
+});
+
+// Order Management must never be presented as a percentage-based current fee.
+let omPercentageErrors = 0;
+files.forEach(file => {
+  const rel = relOf(file);
+  if (!isOwnedPage(rel) || excluded.has(path.basename(file))) return;
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  lines.forEach((line, index) => {
+    if (!/order management/i.test(line)) return;
+    if (!/\d+\s*%/.test(line)) return;
+    if (/usd\s?50|\$50|does not use|not a percentage|\bflat\b/i.test(line)) return;
+    omPercentageErrors++;
+    fail(`Order Management presented with a percentage fee at ${rel}:${index + 1} — "${line.trim().replace(/\s+/g, ' ').slice(0, 160)}"`);
+  });
+});
+
+// USD 50 must never be attached to Full Sourcing or OEM as their current fee.
+let usd50MislabelErrors = 0;
+files.forEach(file => {
+  const rel = relOf(file);
+  if (!isOwnedPage(rel) || excluded.has(path.basename(file))) return;
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  lines.forEach((line, index) => {
+    if (!/USD\s?50|\$50/i.test(line)) return;
+    if (!/full sourcing|OEM/i.test(line)) return;
+    if (/order management/i.test(line)) return;
+    usd50MislabelErrors++;
+    fail(`USD 50 attached to Full Sourcing/OEM at ${rel}:${index + 1} — "${line.trim().replace(/\s+/g, ' ').slice(0, 160)}"`);
   });
 });
 
@@ -281,11 +313,19 @@ const readText = (rel) => {
 const mustNotContain = [
   ['services/warehousing-shipping.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
   ['services/warehousing-shipping.html', /first[-\s]?order[^.<]{0,60}AQL/i, 'no first-order AQL claim'],
+  ['services/warehousing-shipping.html', /single carton/i, 'no universal single-carton claim'],
   ['faq.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
+  ['faq.html', /very first carton|first carton/i, 'no first-carton customization guarantee'],
   ['index.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
   ['all-services.html', /20 free consolidation/i, 'no 20-day consolidation claim'],
   ['solutions/for-wholesalers-importers.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
   ['services/private-label-oem.html', /from 1 carton/i, 'no universal one-carton MOQ claim'],
+  ['services/private-label-oem.html', /3\s*[–-]\s*8\s*%/i, 'no 3–8% OEM fee'],
+  ['services/private-label-oem.html', /USD\s?50|\$50/i, 'no fixed USD 50 OEM fee'],
+  ['services/sourcing-fees-pricing.html', /3\s*[–-]\s*4\s*%/i, 'no 3–4% current fee'],
+  ['services/sourcing-fees-pricing.html', /minimum\s+USD\s?50|USD\s?50\s+minimum/i, 'no USD 50 minimum fee'],
+  ['services/sourcing-fees-pricing.html', /standard sourcing service fee is USD 50/i, 'no universal USD 50 sourcing fee'],
+  ['tools/landed-cost-calculator/index.html', /Sourcing fee \(USD 50\/order\)/i, 'no universal USD 50 sourcing fee label'],
   ['llms.txt', /20 calendar days/i, 'no 20-day storage claim']
 ];
 mustNotContain.forEach(([rel, re, label]) => {
@@ -296,12 +336,22 @@ const mustContain = [
   ['services/sourcing-fees-pricing.html', 'USD 50', 'pricing page states USD 50'],
   ['services/sourcing-fees-pricing.html', 'USD 80', 'pricing page states USD 80 minimum'],
   ['services/sourcing-fees-pricing.html', '8%–10%', 'pricing page states OEM 8%–10%'],
+  ['services/sourcing-fees-pricing.html', 'It does not use the Full Sourcing rate tiers', 'pricing page separates Order Management from Full Sourcing tiers'],
   ['services/order-management.html', 'USD 50', 'Order Management page states USD 50'],
   ['services/product-sourcing.html', 'USD 80', 'Product Sourcing page states USD 80 minimum'],
   ['services/private-label-oem.html', '8%–10%', 'OEM page states 8%–10%'],
   ['services/kitting-assembly.html', 'Quoted per set', 'kitting page states that assembly is quoted per set'],
   ['services/kitting-assembly.html', 'QC report', 'kitting page states that a QC report is included'],
-  ['faq.html', 'USD 50', 'FAQ states USD 50 for Order Management']
+  ['all-services.html', '8% / 6% / 4% · min USD 80/order', 'all-services Full Sourcing card uses tiered rates'],
+  ['all-services.html', 'USD 50/order · Order Management', 'all-services labels USD 50 as Order Management'],
+  ['all-services.html', '8%–10%; tooling separate', 'all-services OEM card uses 8%–10%'],
+  ['how-it-works.html', 'Order Management USD 50 per order', 'how-it-works identifies Order Management at USD 50'],
+  ['how-it-works.html', 'Full Sourcing 8% / 6% / 4%', 'how-it-works identifies Full Sourcing tiers'],
+  ['how-it-works.html', 'OEM / Private Label 8%–10%', 'how-it-works identifies OEM 8%–10%'],
+  ['faq.html', 'USD 50', 'FAQ states USD 50 for Order Management'],
+  ['faq.html', 'generally around 100 units', 'FAQ gives the logo-customization MOQ reference'],
+  ['faq.html', 'does not mean zero defects', 'FAQ states that AQL 2.5 does not guarantee zero defects'],
+  ['tools/landed-cost-calculator/index.html', 'Order Management fee', 'landed-cost calculator labels the USD 50 input as Order Management']
 ];
 mustContain.forEach(([rel, text, label]) => {
   ok(readText(rel).includes(text), label);

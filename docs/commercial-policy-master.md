@@ -178,3 +178,13 @@ node scripts/check-facts.mjs
 ```
 
 The checker reports file and line for outdated commercial claims, flags whether a match is a current claim or a historical/competitor reference, and verifies the shared policy values, sitemap entries and translation coverage.
+
+Automated coverage includes:
+
+- Order Management never carries a current percentage fee.
+- Full Sourcing always uses 8% / 6% / 4% with a USD 80 per-order minimum.
+- OEM / Private Label always uses 8%–10%.
+- No universal one-carton, first-carton or single-carton MOQ guarantee exists in published copy.
+- No universal 20-day free-storage guarantee exists in published copy.
+- First-order QC is 100%; repeat orders are AQL 2.5; every managed order includes a QC report; AQL 2.5 is not described as zero defects.
+- Canonical tags, redirects and sitemap entries remain consistent.
