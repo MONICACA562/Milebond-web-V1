@@ -85,6 +85,10 @@ It does all of the following:
 - Fails on universal one-carton, first-carton or single-carton MOQ claims.
 - Fails on universal 20-day or unqualified 15-day free-storage claims.
 - Fails on first-order AQL contradictions and AQL zero-defect guarantees.
+- Blocks invented repeat-order statistics, first-pass rates, one-month free-storage promises, unqualified zero-defect promises, 800 sqm warehouse claims and 50+ brand counts anywhere on the site, including blogs and case studies.
+- Blocks a universal six-step / six-stage QC promise that is not scoped to the project.
+- Verifies that every published page has exactly one canonical declaration.
+- Parses every JSON-LD block and fails if it is invalid or loses `@context` / `@type`.
 - Verifies the change-control and change-log files exist and contain the required record fields.
 - Runs positive self-tests that prove each conflict rule detects a known conflicting sample.
 - Prints a blocking conflict report with file and line, and exits with status 1.

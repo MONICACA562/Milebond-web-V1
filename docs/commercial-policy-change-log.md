@@ -20,3 +20,11 @@ The following occurrences are historical, competitor or industry references. The
 - Industry fee benchmark ranges in `blog/transparent-sourcing-service-fee-benchmark/`.
 - Industry minimum-fee reference in `blog/how-to-buy-from-1688-without-agent/`.
 - Historical transaction figures in case studies and historical blog examples.
+
+## Remediation records (no policy change)
+
+These records document enforcement of the existing approved policy. They are not new policy approvals.
+
+| Record | Date | Scope | Result |
+| --- | --- | --- | --- |
+| REM-2026-12-08-01 | 2026-12-08 | Final P0 commercial consistency remediation: private-label blog, two related blog articles, blog index, Amazon brand management metadata/QC wording, private-label OEM QC wording, all-products QC wording | Conflicting claims removed or qualified; policy values unchanged. Awaiting independent review and deployment approval. See `docs/commercial-remediation-report.md`. |
