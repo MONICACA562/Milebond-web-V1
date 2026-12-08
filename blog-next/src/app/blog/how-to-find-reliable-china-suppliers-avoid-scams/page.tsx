@@ -707,6 +707,14 @@ export default function BlogPage() {
             Stop trusting what you can see—even live video can be faked. Trust
             what you independently verify.
           </p>
+          <p>
+            If you would rather have this check done for you, Milebond can{' '}
+            <a href="/services/supplier-verification-factory-audit">
+              verify a Chinese supplier before paying a deposit
+            </a>{' '}
+            — a free remote check with a verdict within 24 hours — and arrange an
+            on-site 27-point factory audit when the order value justifies it.
+          </p>
 
           <CTAInline
             text="Need professional China supplier vetting, industrial cluster matching, and full-order risk control?"
