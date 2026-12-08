@@ -32,12 +32,12 @@
 /services /all-services 301
 /services/ /all-services 301
 
-# Retired nested product catalogue path. Sourcing now lives on Product Sourcing.
-/services/products/all-products /services/product-sourcing 301
-/services/products/all-products/ /services/product-sourcing 301
-/services/products/all-products.html /services/product-sourcing 301
-/services/products /services/product-sourcing 301
-/services/products/* /services/product-sourcing 301
+# Retired nested product catalogue path. The current catalogue is /all-products.
+/services/products/all-products /all-products 301
+/services/products/all-products/ /all-products 301
+/services/products/all-products.html /all-products 301
+/services/products /all-products 301
+/services/products/* /all-products 301
 
 # Legacy duplicate homepage — never index a second copy of the homepage.
 /index-legacy.html / 301

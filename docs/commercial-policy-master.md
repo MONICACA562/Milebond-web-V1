@@ -157,6 +157,9 @@ Each page keeps its own customer problem, scope, search intent and conversion ob
 3. Individual page content and translations.
 4. Historical pages and historical case records.
 
+Changes to this policy require explicit owner approval under `docs/commercial-policy-change-control.md`.
+Approved changes are recorded in `docs/commercial-policy-change-log.md`.
+
 Rules:
 
 - The Master Policy takes precedence for current standard commercial policies.

@@ -175,9 +175,25 @@ const claimRules = [
   { id: 'carton-based MOQ guarantee', re: /\b(one|1)[-\s]carton\s+MOQ|MOQ[^.<]{0,20}(one|1)[-\s]carton/i },
   { id: 'first/single-carton MOQ guarantee', re: /(from|starting from|start from|start at)[^.<]{0,20}(the\s+)?(very\s+)?(first|one|1|single)[^.<]{0,10}carton/i },
   { id: 'universal custom MOQ', re: /(all|every)[^.<]{0,80}(custom|customi[sz]|OEM)[^.<]{0,50}(100|100-piece|100 pcs)/i },
-  { id: 'first-order AQL contradiction', re: /first[-\s]?order[^.<]{0,60}AQL/i, excludes: /100\s*%|repeat/i }
+  { id: 'first-order AQL contradiction', re: /first[-\s]?order[^.<]{0,60}AQL/i, excludes: /100\s*%|repeat/i },
+  { id: 'AQL zero-defect guarantee', re: /AQL[^<]{0,40}(guarantees?|guaranteed)[^<]{0,30}(zero|no|0)\s*defects?|(zero|no|0)\s*defects?[^<]{0,30}guarantee/i }
 ];
 const feeTerms = /(fee|commission|service charge|order management|sourcing)/i;
+
+const ruleMatches = (rule, line) => {
+  if (rule.feeOnly && !feeTerms.test(line)) return false;
+  if (rule.requires && !rule.requires.test(line)) return false;
+  if (rule.excludes && rule.excludes.test(line)) return false;
+  return rule.re.test(line);
+};
+const isOmPercentage = (line) =>
+  /order management/i.test(line) &&
+  /\d+\s*%/.test(line) &&
+  !/usd\s?50|\$50|does not use|not a percentage|\bflat\b/i.test(line);
+const isUsd50Mislabel = (line) =>
+  /USD\s?50|\$50/i.test(line) &&
+  /full sourcing|OEM/i.test(line) &&
+  !/order management/i.test(line);
 
 const excluded = new Set(['index-legacy.html', 'thank-you.html', '404.html']);
 let claimFailures = 0;
@@ -189,10 +205,7 @@ files.forEach(file => {
   lines.forEach((line, index) => {
     claimRules.forEach(rule => {
       if (!isEditorialPage(rel) && !isOwnedPage(rel)) return;
-      if (rule.feeOnly && !feeTerms.test(line)) return;
-      if (rule.requires && !rule.requires.test(line)) return;
-      if (rule.excludes && rule.excludes.test(line)) return;
-      if (!rule.re.test(line)) return;
+      if (!ruleMatches(rule, line)) return;
       const where = `${rel}:${index + 1}`;
       const snippet = line.trim().replace(/\s+/g, ' ').slice(0, 160);
       if (isOwnedPage(rel)) {
@@ -213,9 +226,7 @@ files.forEach(file => {
   if (!isOwnedPage(rel) || excluded.has(path.basename(file))) return;
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {
-    if (!/order management/i.test(line)) return;
-    if (!/\d+\s*%/.test(line)) return;
-    if (/usd\s?50|\$50|does not use|not a percentage|\bflat\b/i.test(line)) return;
+    if (!isOmPercentage(line)) return;
     omPercentageErrors++;
     fail(`Order Management presented with a percentage fee at ${rel}:${index + 1} — "${line.trim().replace(/\s+/g, ' ').slice(0, 160)}"`);
   });
@@ -228,12 +239,60 @@ files.forEach(file => {
   if (!isOwnedPage(rel) || excluded.has(path.basename(file))) return;
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {
-    if (!/USD\s?50|\$50/i.test(line)) return;
-    if (!/full sourcing|OEM/i.test(line)) return;
-    if (/order management/i.test(line)) return;
+    if (!isUsd50Mislabel(line)) return;
     usd50MislabelErrors++;
     fail(`USD 50 attached to Full Sourcing/OEM at ${rel}:${index + 1} — "${line.trim().replace(/\s+/g, ' ').slice(0, 160)}"`);
   });
+});
+
+// Positive self-tests: each conflict rule must detect a known conflicting sample.
+const ruleById = (id) => claimRules.find(rule => rule.id === id);
+const detects = (id, sample) => {
+  const rule = ruleById(id);
+  return !!rule && ruleMatches(rule, sample);
+};
+const conflictSelfTests = [
+  ['3–4% Order Management fee', () => detects('3–4% Order Management fee', 'Order Management is charged at 3–4% commission.')],
+  ['3–8% flat sourcing fee', () => detects('3–8% flat sourcing fee', 'Our sourcing fee is 3–8% of order value.')],
+  ['USD 100 sourcing minimum', () => detects('USD 100 sourcing minimum', 'The minimum sourcing charge is USD 100 per order.')],
+  ['20-day free storage', () => detects('20-day free storage promise', 'Free storage for 20 calendar days.')],
+  ['unqualified 15-day free storage', () => detects('unqualified 15-day free storage', 'Free storage for 15 days.')],
+  ['universal one-carton MOQ', () => detects('universal one-carton MOQ', 'All products start from one carton.')],
+  ['first-carton MOQ guarantee', () => detects('first/single-carton MOQ guarantee', 'Logo is available from the very first carton.')],
+  ['universal custom MOQ', () => detects('universal custom MOQ', 'All custom products start from 100 pieces.')],
+  ['first-order AQL contradiction', () => detects('first-order AQL contradiction', 'First-order AQL 2.5 inspection.')],
+  ['AQL zero-defect guarantee', () => detects('AQL zero-defect guarantee', 'AQL 2.5 guarantees zero defects.')],
+  ['Order Management percentage guard', () => isOmPercentage('Order Management is charged at 3–4% of order value.')],
+  ['USD 50 mislabel guard', () => isUsd50Mislabel('Full Sourcing fee is USD 50 per order.')]
+];
+conflictSelfTests.forEach(([label, test]) => ok(test(), `conflict rule detects: ${label}`));
+
+// Negative controls: approved wording must not trigger the same guards.
+ok(!isOmPercentage('Order Management is charged at USD 50 per order.'), 'approved Order Management wording passes the percentage guard');
+ok(!isUsd50Mislabel('Order Management is USD 50 per order; Full Sourcing is 8% / 6% / 4%.'), 'approved fee summary passes the USD 50 mislabel guard');
+ok(!detects('20-day free storage promise', 'Door-to-door delivery takes 20 calendar days.'), 'delivery lead time is not treated as free storage');
+ok(!detects('first-order AQL contradiction', 'First order 100%; repeat orders AQL 2.5.'), 'approved QC wording passes the first-order AQL guard');
+ok(!detects('AQL zero-defect guarantee', 'AQL 2.5 does not mean zero defects.'), 'AQL caveat is not treated as a zero-defect guarantee');
+
+// Change-control records must exist and must not contain invented approvals.
+const changeControlPath = path.join(ROOT, 'docs', 'commercial-policy-change-control.md');
+const changeLogPath = path.join(ROOT, 'docs', 'commercial-policy-change-log.md');
+ok(fs.existsSync(changeControlPath), 'commercial policy change-control document exists');
+ok(fs.existsSync(changeLogPath), 'commercial policy change log exists');
+const changeControl = fs.existsSync(changeControlPath) ? fs.readFileSync(changeControlPath, 'utf8') : '';
+ok(changeControl.includes('Owner approval is mandatory'), 'change-control states that owner approval is mandatory');
+ok(changeControl.includes('Do not publish the conflicting content'), 'change-control blocks conflicting content');
+ok(changeControl.includes('Do not update the Master Policy automatically'), 'change-control forbids automatic Master Policy updates');
+const changeLog = fs.existsSync(changeLogPath) ? fs.readFileSync(changeLogPath, 'utf8') : '';
+const logColumns = ['Change ID', 'Date', 'Previous policy', 'Approved policy', 'Reason', 'Affected pages', 'Owner approval reference', 'Implementation status'];
+logColumns.forEach(column => ok(changeLog.includes(column), `change log contains the "${column}" field`));
+const logRows = changeLog.split(/\r?\n/).filter(line => /^\|\s*CP-/.test(line));
+ok(logRows.length > 0, 'change log contains at least one recorded approval');
+logRows.forEach((row, index) => {
+  const columns = row.split('|').map(value => value.trim()).filter(Boolean);
+  ok(columns.length >= 8, `change log entry ${index + 1} has all required fields`);
+  ok(!!columns[6], `change log entry ${index + 1} has an owner approval reference`);
+  ok(!/^(tbd|pending|none)$/i.test(columns[6] || ''), `change log entry ${index + 1} approval reference is not a placeholder`);
 });
 
 // ---------- 4. Fact drift ----------
@@ -326,6 +385,8 @@ const mustNotContain = [
   ['services/sourcing-fees-pricing.html', /minimum\s+USD\s?50|USD\s?50\s+minimum/i, 'no USD 50 minimum fee'],
   ['services/sourcing-fees-pricing.html', /standard sourcing service fee is USD 50/i, 'no universal USD 50 sourcing fee'],
   ['tools/landed-cost-calculator/index.html', /Sourcing fee \(USD 50\/order\)/i, 'no universal USD 50 sourcing fee label'],
+  ['all-services.html', /Consolidation included in orders we manage/i, 'no implication that all consolidation is universally included'],
+  ['_redirects', /services\/products\/all-products\.html \/services\/product-sourcing/, 'historical all-products URL must not point to Product Sourcing'],
   ['llms.txt', /20 calendar days/i, 'no 20-day storage claim']
 ];
 mustNotContain.forEach(([rel, re, label]) => {
@@ -351,6 +412,18 @@ const mustContain = [
   ['faq.html', 'USD 50', 'FAQ states USD 50 for Order Management'],
   ['faq.html', 'generally around 100 units', 'FAQ gives the logo-customization MOQ reference'],
   ['faq.html', 'does not mean zero defects', 'FAQ states that AQL 2.5 does not guarantee zero defects'],
+  ['services/quality-control/index.html', 'Standard order inspection vs additional operational inspections', 'QC page separates standard inspection from additional operational inspections'],
+  ['services/quality-control/index.html', 'These are not automatically included in every order', 'QC page states additional inspections are not automatic'],
+  ['services/quality-control/index.html', 'incoming inspection', 'QC page lists incoming inspection as an additional service'],
+  ['services/quality-control/index.html', 'loading supervision', 'QC page lists loading supervision as an additional service'],
+  ['all-services.html', 'storage occupancy and additional handling quoted by duration and space', 'all-services distinguishes temporary consolidation from storage occupancy and handling'],
+  ['_redirects', '/services/products/all-products.html /all-products 301', 'historical all-products URL redirects to /all-products'],
+  ['_redirects', '/services/products/* /all-products 301', 'nested products paths redirect to /all-products'],
+  ['docs/commercial-policy-master.md', 'USD 50 per order', 'Master Policy locks Order Management at USD 50 per order'],
+  ['docs/commercial-policy-master.md', 'USD 80 per order', 'Master Policy locks the Full Sourcing minimum'],
+  ['docs/commercial-policy-master.md', '8%–10%', 'Master Policy locks OEM at 8%–10%'],
+  ['docs/commercial-policy-master.md', 'AQL 2.5', 'Master Policy locks repeat-order AQL 2.5'],
+  ['docs/commercial-policy-master.md', 'No universal fixed number of free storage days', 'Master Policy forbids universal free-storage days'],
   ['tools/landed-cost-calculator/index.html', 'Order Management fee', 'landed-cost calculator labels the USD 50 input as Order Management']
 ];
 mustContain.forEach(([rel, text, label]) => {
@@ -365,6 +438,9 @@ console.log(`  checks: ${checks}`);
 console.log(`  outdated current claims: ${claimFailures}`);
 console.log(`  historical/competitor references to review: ${claimWarnings}`);
 warnings.forEach(w => console.log('  WARN  ' + w));
-errors.forEach(e => console.log('  FAIL  ' + e));
+if (errors.length) {
+  console.log('  CONFLICT REPORT (blocking):');
+  errors.forEach((e, index) => console.log(`    ${index + 1}. ${e}`));
+}
 console.log(`Result: ${errors.length} error(s), ${warnings.length} warning(s)`);
 process.exit(errors.length ? 1 : 0);

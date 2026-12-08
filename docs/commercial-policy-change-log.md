@@ -1,0 +1,22 @@
+# Milebond — Commercial Policy Change Log
+
+This log records owner-approved commercial policy changes.
+Rules and approval requirements are defined in [`commercial-policy-change-control.md`](./commercial-policy-change-control.md).
+
+| Change ID | Date | Previous policy | Approved policy | Reason | Affected pages | Owner approval reference | Implementation status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CP-2026-12-08-01 | 2026-12-08 | Conflicting sitewide statements: 3–8% / 3–4% fee references, USD 100 minimum, universal carton MOQ, 20-day free storage, inconsistent QC wording | Full Sourcing 8% below USD 5,000; 6% from USD 5,000 to USD 25,000 inclusive; 4% above USD 25,000; minimum USD 80/order. Order Management USD 50/order, flat, not per SKU or supplier. OEM / Private Label 8%–10%. Scenario-based MOQ: stock depends on stock and supplier conditions; logo generally around 100 units; some textile stock may be available from one piece; OEM depends on product, tooling, materials and process. QC: first production order 100%; repeat orders AQL 2.5; QC report with every managed order; special testing quoted separately. Warehousing: charges depend on duration, occupied space and additional operations; no universal 20-day, 15-day or unlimited free-storage promise. | Owner-directed global commercial policy enforcement to remove conflicting claims and lock one authoritative policy. | Sitewide: homepage, pricing, FAQ, all-services, how-it-works, service pages, product pages, solutions, blog commercial claims, translations, metadata, JSON-LD | Owner instructions: “P0 — GLOBAL COMMERCIAL POLICY ENFORCEMENT” (2026-12-08) and “P0.2 — TARGETED REMEDIATION & COMMERCIAL POLICY CHANGE LOCK” (2026-12-08) | Implemented. Core pages and targeted pages verified against production HTML. P0.2 clarifications awaiting independent owner review. |
+
+## Pending policy changes
+
+None.
+
+## Reviewed non-policy references
+
+The following occurrences are historical, competitor or industry references. They are not Milebond current policy and must not be converted into current policy without owner approval:
+
+- Competitor fee references in `blog/compare-yiwu-sourcing-agents/`.
+- Third-party FX fee reference in `blog/diy-vs-agent-vs-sourcing-service-cost-comparison/`.
+- Industry fee benchmark ranges in `blog/transparent-sourcing-service-fee-benchmark/`.
+- Industry minimum-fee reference in `blog/how-to-buy-from-1688-without-agent/`.
+- Historical transaction figures in case studies and historical blog examples.
