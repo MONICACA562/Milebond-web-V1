@@ -202,5 +202,5 @@ Aktueller Stand (bitte bestätigen oder konkrete Alternative vorschlagen):
 | Schwebender „Get a Quote“-Button ist englisch | offen |
 | Formular leitet nach dem Senden auf `/thank-you` (englisch) | offen, Alternative `/de/danke` |
 | Title-Länge (ca. 80 Zeichen) | Entscheidung offen |
-| `llms.txt` enthält weiterhin „Custom runs start at 50 pcs“ | wartet auf Freigabe des Auftraggebers |
+| `llms.txt` enthielt „Custom runs start at 50 pcs“ | am 2026-12-08 durch die Master Commercial Policy ersetzt (MOQ je Produkt) |
 | Deutsche Fassung ist ein KI-Erstentwurf | muss durch diese Prüfung ersetzt werden |

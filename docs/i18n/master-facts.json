@@ -1,8 +1,9 @@
 {
   "meta": {
     "document": "Milebond Master Facts",
-    "version": "2026-11-26",
+    "version": "2026-12-08",
     "owner": "Business owner",
+    "master_policy": "docs/commercial-policy-master.md",
     "usage": "Internal source of truth for every language version. Not deployed: docs/ is excluded by .assetsignore. English pages remain the public master; localised pages must not change scope, fees, MOQ, QC or liability wording.",
     "rule": "If a fact is marked conflict or pending, do not publish a new value until the owner confirms it."
   },
@@ -10,7 +11,8 @@
     "warehouse": {
       "status": "confirmed",
       "value": "1,000+ sqm",
-      "detail": "Warehouse in the Yiwu–Jinhua area used for receiving, inspection, kitting and consolidation."
+      "detail": "Warehouse in the Yiwu–Jinhua area used for receiving, inspection, kitting and consolidation.",
+      "storage_policy": "No fixed free-storage period is promised. The former 20-calendar-day promise is withdrawn. A 15-day statement may be used only as a clearly qualified operational proof point for a specific project, never as a universal guarantee."
     },
     "amazon_brands_served": {
       "status": "confirmed",
@@ -31,10 +33,12 @@
   "pricing": {
     "standard_service_fee": {
       "status": "confirmed",
+      "service": "Order Management",
       "amount": 50,
       "currency": "USD",
       "unit": "per order",
       "billing_rules": [
+        "Flat fee per order, not a percentage",
         "Charged per order, not per SKU",
         "Not charged again per supplier",
         "Large or complex orders may be adjusted after written agreement"
@@ -50,20 +54,35 @@
         "International freight"
       ],
       "forbidden_claims": [
+        "3–4% of order value as the Order Management fee",
         "3–8% of order value as the standard fee",
         "Competitor fee ranges or auditor day rates",
         "USD 50 covers every kitting, packaging, storage or freight cost"
       ]
+    },
+    "full_sourcing": {
+      "status": "confirmed",
+      "tiers": "8% below USD 5,000; 6% from USD 5,000 to USD 25,000 inclusive; 4% above USD 25,000",
+      "minimum": "USD 80 per order",
+      "unit": "per order, not per SKU"
+    },
+    "oem_private_label": {
+      "status": "confirmed",
+      "fee": "8%–10% of FOB product value",
+      "forbidden_claims": ["3%–8% OEM commission"]
     }
   },
   "moq": {
     "status": "confirmed",
     "rule": "MOQ depends on the product, stock, tooling and supplier.",
-    "stock_items": "Some stocked items can ship from 1 piece.",
-    "custom_items": "Logo, tooling and packaging MOQ depends on the production method.",
+    "stock_items": "In-stock MOQ depends on available inventory and supplier selling conditions; some stocked items can ship from 1 piece.",
+    "custom_items": "Logo customization general reference is approximately 100 units; actual MOQ depends on product type, printing method, material and supplier. OEM MOQ depends on tooling, materials and production process.",
+    "textiles": "Textile products may sometimes be sourced from one piece where stock and supplier conditions permit.",
     "forbidden_claims": [
       "Every product supports 1-piece orders",
-      "A universal 100-piece or 200–300-piece MOQ",
+      "Every product starts from one carton",
+      "A universal 100-piece MOQ for all custom products",
+      "Every bundle set has the same MOQ",
       "Custom runs start at 50 pieces as a site-wide rule"
     ]
   },
@@ -127,13 +146,5 @@
       ]
     }
   ],
-  "known_conflicts": [
-    {
-      "id": "llms_custom_50_pcs",
-      "description": "llms.txt states 'Custom runs start at 50 pcs', which conflicts with the MOQ rule.",
-      "pages": ["llms.txt"],
-      "proposed_action": "Rewrite as product-dependent custom MOQ; do not change without approval.",
-      "status": "pending-owner"
-    }
-  ]
+  "known_conflicts": []
 }

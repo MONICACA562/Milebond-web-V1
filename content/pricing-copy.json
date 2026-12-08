@@ -1,13 +1,14 @@
 {
-  "version": "2026-12-01",
+  "version": "2026-12-08",
   "policy_source": "/data/pricing-policy.json",
+  "master_policy": "/docs/commercial-policy-master.md",
   "STANDARDIZED_PRICING_COPY": {
     "fee_models_overview": {
-      "text": "Milebond charges Order Management at 3%–4% with a minimum of USD 50 per order, Full Sourcing at 8%, 6% or 4% of FOB product value with a minimum of USD 80 per order, and OEM / Private Label at 8%–10%. Additional services are quoted separately according to the actual scope of work.",
+      "text": "Milebond charges Order Management at a flat USD 50 per order, Full Sourcing at 8%, 6% or 4% of FOB product value with a minimum of USD 80 per order, and OEM / Private Label at 8%–10%. Additional services are quoted separately according to the actual scope of work.",
       "used_on": ["/services/sourcing-fees-pricing", "/all-services"]
     },
     "order_management_fee": {
-      "text": "Order Management is charged at 3%–4%, with a minimum fee of USD 50 per order. The applicable rate is confirmed in the quotation.",
+      "text": "Order Management is charged at a flat USD 50 per order, not per SKU and not again per supplier. Complex or unusually large projects may require a separate quotation agreed in writing before work starts.",
       "used_on": ["/services/sourcing-fees-pricing", "/services/order-management", "/all-services"]
     },
     "full_sourcing_fee": {

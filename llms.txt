@@ -9,7 +9,7 @@
 - MOQ: stock availability varies; custom production with MOQ confirmed per product.
 - QC: 100% piece-by-piece inspection on the first order; AQL 2.5 sampling on repeat orders (ISO 2859-1).
 - Factory check: free remote verification within 24 hours; 27-point on-site audit scored A–D, priced per confirmed audit scope (published: USD 200 in Zhejiang, USD 300 in Guangdong).
-- Warehouse: Own warehouse facilities totaling 1,000+ sqm in the Yiwu–Jinhua area, used as the final QC gate; multi-part kitting and assembly in-house; 20 calendar days free consolidation storage from receipt, for orders consolidated into one shipment.
+- Warehouse: Own warehouse facilities totaling 1,000+ sqm in the Yiwu–Jinhua area, used as the final QC gate; multi-part kitting and assembly in-house; consolidation storage quoted by duration, occupied space and handling, with no fixed free-storage period promised.
 - Supplier network: vetted suppliers we have worked with since 2015; field-vetted.
 - Shipping: DDP to supported markets.
 - Quote turnaround: formal quote within 24 hours for qualified requests.

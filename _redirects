@@ -21,10 +21,23 @@
 /products/all-products/ /all-products 301
 /products/all-products.html /all-products 301
 
-# Legacy pricing shortcut → the live sourcing fees page.
+# Legacy pricing shortcut → the canonical pricing page.
+# /services/sourcing-fees-pricing is the current authoritative Pricing page;
+# there is no separate /pricing document to redirect to.
 /pricing /services/sourcing-fees-pricing 301
 /pricing/ /services/sourcing-fees-pricing 301
 /pricing.html /services/sourcing-fees-pricing 301
+
+# Services hub has no standalone index file; the service overview is /all-services.
+/services /all-services 301
+/services/ /all-services 301
+
+# Retired nested product catalogue path. Sourcing now lives on Product Sourcing.
+/services/products/all-products /services/product-sourcing 301
+/services/products/all-products/ /services/product-sourcing 301
+/services/products/all-products.html /services/product-sourcing 301
+/services/products /services/product-sourcing 301
+/services/products/* /services/product-sourcing 301
 
 # Legacy duplicate homepage — never index a second copy of the homepage.
 /index-legacy.html / 301

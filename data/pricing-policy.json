@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-01",
+  "version": "2026-12-08",
   "status": "approved-for-public-use-except-items-marked-pending",
+  "master_policy": "/docs/commercial-policy-master.md",
   "currency": "USD",
   "quotation_policy": {
     "basis": "itemized",
@@ -18,18 +19,18 @@
   },
   "fee_models": {
     "order_management": {
-      "fee": "3%–4%",
-      "minimum": "USD 50 per order",
+      "fee": "USD 50 per order",
       "applies_to": "Buyers who already have suppliers and need agreed China-side order coordination.",
-      "charging_unit_note": "Charged on the agreed order basis, not automatically repeated for every SKU or supplier.",
-      "calculation_note": "Order Management is calculated separately from Full Sourcing. The two models are not combined in one calculation.",
-      "rate_confirmation": "The applicable rate is confirmed in the quotation.",
+      "charging_unit_note": "Charged per order, not per SKU and not again per supplier.",
+      "calculation_note": "Order Management is a flat per-order fee and does not use the Full Sourcing percentage tiers. The two models are not combined in one calculation.",
+      "complex_projects": "Complex or unusually large projects may require a separate quotation agreed in writing before work starts.",
+      "obsolete_models": ["3%–4%", "3%–8%"],
       "status": "approved"
     },
     "full_sourcing": {
       "fee_tiers": [
         { "fob_order_value": "Below USD 5,000", "rate": "8%" },
-        { "fob_order_value": "USD 5,000–25,000", "rate": "6%" },
+        { "fob_order_value": "USD 5,000–25,000 inclusive", "rate": "6%" },
         { "fob_order_value": "Above USD 25,000", "rate": "4%" }
       ],
       "minimum": "USD 80 per order",
@@ -83,7 +84,7 @@
     "warehousing": {
       "pricing": "Based on storage duration, occupied space and additional handling",
       "free_storage_days": null,
-      "note": "No fixed free-storage period is promised.",
+      "note": "No fixed free-storage period is promised. The former 20-calendar-day promise is withdrawn. A 15-day free-storage statement may be used only as a clearly qualified operational proof point for a specific project, never as a universal guarantee.",
       "status": "approved"
     },
     "kitting_assembly": {
@@ -126,6 +127,37 @@
     "repeat_order": "AQL 2.5.",
     "scope_limit": "A QC report does not replace legally required testing, certification or conformity assessment.",
     "additional_charges": "Special testing and third-party laboratory services are charged separately.",
+    "boundaries": [
+      "AQL 2.5 does not mean zero defects.",
+      "Repeat orders do not automatically receive 100% inspection.",
+      "Not every product receives every possible test.",
+      "Generic three-stage QC descriptions must not contradict the inspection policy.",
+      "Incoming inspection, assembly inspection and final pre-shipment inspection are distinct steps."
+    ],
+    "status": "approved"
+  },
+  "moq_policy": {
+    "in_stock": "MOQ depends on available inventory and supplier selling conditions. Do not promise that every product can be purchased from one carton or one piece.",
+    "logo_customization": {
+      "general_reference": "Approximately 100 units.",
+      "depends_on": ["product type", "printing method", "material", "supplier"],
+      "textile_note": "Textile products may sometimes be sourced from one piece where stock and supplier conditions permit."
+    },
+    "oem_custom": "MOQ depends on tooling, materials, production processes, factory requirements and product complexity. No universal OEM MOQ is published.",
+    "bundle_kitting": {
+      "distinguish": [
+        "purchasing MOQ for individual components",
+        "logo customization MOQ",
+        "assembly and packaging requirements",
+        "final set MOQ"
+      ],
+      "rule": "A component's low MOQ must not be presented as the guaranteed final customized set MOQ."
+    },
+    "forbidden_claims": [
+      "All products start from one carton.",
+      "All custom products start from 100 pieces.",
+      "Every bundle set has the same MOQ."
+    ],
     "status": "approved"
   },
   "conditional_fee_policy": {

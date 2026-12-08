@@ -155,37 +155,51 @@ if (registry) {
   });
 }
 
-// ---------- 3. Claim scan ----------
+// ---------- 3. Commercial claim scan ----------
 const files = walkHtml(ROOT);
-const editorialScope = (rel) => {
-  const clean = rel.replace(/\\/g, '/');
-  return !clean.includes('/products/');
-};
+const relOf = (file) => path.relative(ROOT, file).replace(/\\/g, '/');
+const isOwnedPage = (rel) => !/^(blog|case-studies|products|preview|screenshots)\//.test(rel);
+const isEditorialPage = (rel) => !/^(products|preview|screenshots)\//.test(rel);
+
+// Every rule states the outdated claim it detects. Matches on owned pages are
+// blocking errors. Matches on blog/case-study pages are warnings: they may be
+// competitor benchmarks or historical transaction data, not Milebond policy.
 const claimRules = [
-  { id: 'legacy 3-8% fee', re: /3\s*[–\-]\s*8\s*%/, scope: 'all' },
-  {
-    id: 'competitor fee range',
-    re: /5\s*[–\-]\s*8\s*%|8\s*[–\-]\s*12\s*%/,
-    scope: 'editorial',
-    requires: /(fee|commission|service charge)/i,
-    excludes: /(defect|error rate|failure rate|energy|equipment|SiO2|B2O3|CaO|Na2O|save|saving)/i
-  },
-  { id: 'auditor USD 250-350', re: /\$\s?250\s*[–\-]\s*350/, scope: 'all' },
-  { id: '50-set MOQ claim', re: /custom kitting from 50 sets|starts at 50 sets|50-set MOQ/i, scope: 'all' },
-  { id: 'USD 100 trial claim', re: /(\$|USD\s?)100[^.<]{0,40}trial|trial[^.<]{0,40}(\$|USD\s?)100/i, scope: 'all' }
+  { id: '3–4% Order Management fee', re: /3\s*[–\-]\s*4\s*%/, feeOnly: true },
+  { id: '3–8% flat sourcing fee', re: /3\s*[–\-]\s*8\s*%/, feeOnly: true },
+  { id: '5–8% fee range', re: /5\s*[–\-]\s*8\s*%/, feeOnly: true, excludes: /(defect|error rate|failure rate|energy|equipment|SiO2|B2O3|CaO|Na2O|save|saving)/i },
+  { id: 'USD 100 sourcing minimum', re: /(?<![$\d])(?:USD\s?|\$)\s?100(?![\d,])[^.<]{0,50}(minimum|min\b)|(minimum|min\b)[^.<]{0,50}(?:USD\s?|\$)\s?100(?![\d,])/i },
+  { id: '20-day free storage promise', re: /20[-\s]?(?:calendar\s*)?days?\s+(?:of\s+)?free|free[^.<]{0,30}20[-\s]?(?:calendar\s*)?days?|20[-\s]?day\s+free|20\s+free\s+consolidation/i },
+  { id: 'unqualified 15-day free storage', re: /15[-\s]?(?:calendar\s*)?days?[^.<]{0,50}free|free[^.<]{0,50}15[-\s]?(?:calendar\s*)?days?/i },
+  { id: 'universal one-carton MOQ', re: /(all|every)\s+(products?|items?|orders?)[^.<]{0,60}carton|(one|1)\s*carton[^.<]{0,40}(all|every)/i },
+  { id: 'universal custom MOQ', re: /(all|every)[^.<]{0,80}(custom|customi[sz]|OEM)[^.<]{0,50}(100|100-piece|100 pcs)/i },
+  { id: 'first-order AQL contradiction', re: /first[-\s]?order[^.<]{0,60}AQL/i, excludes: /100\s*%|repeat/i }
 ];
+const feeTerms = /(fee|commission|service charge|order management|sourcing)/i;
 
 const excluded = new Set(['index-legacy.html', 'thank-you.html', '404.html']);
+let claimFailures = 0;
+let claimWarnings = 0;
 files.forEach(file => {
-  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
+  const rel = relOf(file);
   if (excluded.has(path.basename(file))) return;
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   lines.forEach((line, index) => {
     claimRules.forEach(rule => {
-      if (rule.scope === 'editorial' && !editorialScope(rel)) return;
+      if (!isEditorialPage(rel) && !isOwnedPage(rel)) return;
+      if (rule.feeOnly && !feeTerms.test(line)) return;
       if (rule.requires && !rule.requires.test(line)) return;
       if (rule.excludes && rule.excludes.test(line)) return;
-      if (rule.re.test(line)) fail(`${rule.id} at ${rel}:${index + 1}`);
+      if (!rule.re.test(line)) return;
+      const where = `${rel}:${index + 1}`;
+      const snippet = line.trim().replace(/\s+/g, ' ').slice(0, 160);
+      if (isOwnedPage(rel)) {
+        claimFailures++;
+        fail(`OUTDATED CURRENT CLAIM — ${rule.id} at ${where} — "${snippet}" — correct it to the Master Policy`);
+      } else {
+        claimWarnings++;
+        warn(`HISTORICAL/COMPETITOR REFERENCE — ${rule.id} at ${where} — "${snippet}" — verify it is not Milebond's current policy`);
+      }
     });
   });
 });
@@ -204,26 +218,102 @@ if (brandCounts.size > 1 || (brandCounts.size === 1 && !brandCounts.has('40'))) 
 
 const llms = path.join(ROOT, 'llms.txt');
 if (fs.existsSync(llms) && /Custom runs start at 50 pcs/i.test(fs.readFileSync(llms, 'utf8'))) {
-  warn('llms.txt still says "Custom runs start at 50 pcs", which conflicts with the MOQ rule (owner approval pending)');
+  fail('llms.txt still says "Custom runs start at 50 pcs", which conflicts with the MOQ policy');
 }
 
-// Positive fact checks on the two fee-bearing master pages.
-const kitting = path.join(ROOT, 'services', 'kitting-assembly.html');
-if (fs.existsSync(kitting)) {
-  const html = fs.readFileSync(kitting, 'utf8');
-  ok(html.includes('USD 50'), 'kitting page states USD 50');
-  ok(/QC report/i.test(html), 'kitting page states that a QC report is included');
+// ---------- 5. Master Policy values ----------
+const policy = readJson(path.join(ROOT, 'data', 'pricing-policy.json'));
+if (policy) {
+  const om = policy.fee_models?.order_management || {};
+  ok(om.fee === 'USD 50 per order', 'Master Policy: Order Management is a flat USD 50 per order');
+  ok(!/3\s*[–\-]\s*4/.test(om.fee || ''), 'Master Policy: Order Management does not use 3–4%');
+  const fsModel = policy.fee_models?.full_sourcing || {};
+  ok((fsModel.minimum || '').includes('80'), 'Master Policy: Full Sourcing minimum is USD 80');
+  ok((fsModel.fee_tiers || []).map(t => t.rate).join(',') === '8%,6%,4%', 'Master Policy: Full Sourcing tiers are 8% / 6% / 4%');
+  ok((policy.fee_models?.oem_private_label?.fee || '') === '8%–10%', 'Master Policy: OEM / Private Label is 8%–10%');
+  ok(policy.published_service_prices?.warehousing?.free_storage_days === null, 'Master Policy: no fixed free-storage period');
+  ok(!!policy.moq_policy, 'Master Policy: MOQ policy is present');
+  ok((policy.quality_policy?.first_order || '').includes('100%'), 'Master Policy: first order is 100% inspection');
+  ok((policy.quality_policy?.repeat_order || '').includes('AQL 2.5'), 'Master Policy: repeat orders use AQL 2.5');
 }
-const pricing = path.join(ROOT, 'services', 'sourcing-fees-pricing.html');
-if (fs.existsSync(pricing)) {
-  ok(fs.readFileSync(pricing, 'utf8').includes('USD 50'), 'pricing page states USD 50');
+const copy = readJson(path.join(ROOT, 'content', 'pricing-copy.json'));
+if (copy) {
+  ok(!/3\s*[–\-]\s*4\s*%/.test(JSON.stringify(copy)), 'pricing copy: no 3–4% Order Management model');
+  ok(/USD 50 per order/.test(JSON.stringify(copy)), 'pricing copy: Order Management is USD 50 per order');
 }
+
+// ---------- 6. Canonical, redirect and sitemap integrity ----------
+files.forEach(file => {
+  const rel = relOf(file);
+  if (excluded.has(path.basename(file))) return;
+  const html = fs.readFileSync(file, 'utf8');
+  const canonicalCount = (html.match(/<link[^>]*rel=["']canonical["']/g) || []).length;
+  ok(canonicalCount <= 1, `${rel} has at most one canonical declaration (found ${canonicalCount})`);
+});
+
+const redirectFile = path.join(ROOT, '_redirects');
+const redirectSources = new Map();
+const redirectTargets = new Set();
+if (fs.existsSync(redirectFile)) {
+  fs.readFileSync(redirectFile, 'utf8').split(/\r?\n/).forEach(line => {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) return;
+    const parts = trimmed.split(/\s+/);
+    if (parts.length >= 3 && /^30[1278]$/.test(parts[parts.length - 1])) {
+      redirectSources.set(parts[0], parts[1]);
+      redirectTargets.add(parts[1]);
+    }
+  });
+  redirectSources.forEach((target, source) => {
+    ok(!redirectTargets.has(source), `no redirect loop through ${source}`);
+  });
+  sitemapLocs.forEach(loc => {
+    const pathname = new URL(loc).pathname;
+    ok(!redirectSources.has(pathname), `sitemap does not list redirected URL ${pathname}`);
+  });
+}
+
+// ---------- 7. Published-page policy checks ----------
+const readText = (rel) => {
+  const file = path.join(ROOT, rel);
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+};
+const mustNotContain = [
+  ['services/warehousing-shipping.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
+  ['services/warehousing-shipping.html', /first[-\s]?order[^.<]{0,60}AQL/i, 'no first-order AQL claim'],
+  ['faq.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
+  ['index.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
+  ['all-services.html', /20 free consolidation/i, 'no 20-day consolidation claim'],
+  ['solutions/for-wholesalers-importers.html', /20[-\s]?(?:calendar\s*)?days?/i, 'no 20-day storage claim'],
+  ['services/private-label-oem.html', /from 1 carton/i, 'no universal one-carton MOQ claim'],
+  ['llms.txt', /20 calendar days/i, 'no 20-day storage claim']
+];
+mustNotContain.forEach(([rel, re, label]) => {
+  ok(!re.test(readText(rel)), `${rel}: ${label}`);
+});
+
+const mustContain = [
+  ['services/sourcing-fees-pricing.html', 'USD 50', 'pricing page states USD 50'],
+  ['services/sourcing-fees-pricing.html', 'USD 80', 'pricing page states USD 80 minimum'],
+  ['services/sourcing-fees-pricing.html', '8%–10%', 'pricing page states OEM 8%–10%'],
+  ['services/order-management.html', 'USD 50', 'Order Management page states USD 50'],
+  ['services/product-sourcing.html', 'USD 80', 'Product Sourcing page states USD 80 minimum'],
+  ['services/private-label-oem.html', '8%–10%', 'OEM page states 8%–10%'],
+  ['services/kitting-assembly.html', 'Quoted per set', 'kitting page states that assembly is quoted per set'],
+  ['services/kitting-assembly.html', 'QC report', 'kitting page states that a QC report is included'],
+  ['faq.html', 'USD 50', 'FAQ states USD 50 for Order Management']
+];
+mustContain.forEach(([rel, text, label]) => {
+  ok(readText(rel).includes(text), label);
+});
 
 // ---------- Report ----------
-console.log('Milebond i18n fact check');
+console.log('Milebond i18n and commercial policy check');
 console.log(`  pages scanned: ${files.length}`);
 console.log(`  live locales: ${liveLocales.join(', ') || 'none'}`);
 console.log(`  checks: ${checks}`);
+console.log(`  outdated current claims: ${claimFailures}`);
+console.log(`  historical/competitor references to review: ${claimWarnings}`);
 warnings.forEach(w => console.log('  WARN  ' + w));
 errors.forEach(e => console.log('  FAIL  ' + e));
 console.log(`Result: ${errors.length} error(s), ${warnings.length} warning(s)`);
