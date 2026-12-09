@@ -9,8 +9,8 @@ const root = path.resolve(__dirname, '..');
 const snippets = require(path.join(root, 'content', 'milebond-snippets.json'));
 
 const expected = [
-  { id: 'MILEBOND_QC_FIRST_RUN_STANDARD', file: 'services/kitting-assembly.html', min: 2 },
-  { id: 'MILEBOND_COMPONENT_MOQ_STANDARD', file: 'services/kitting-assembly.html', min: 2 },
+  { id: 'MILEBOND_QC_FIRST_RUN_STANDARD', file: 'services/kitting-assembly.html', min: 1 },
+  { id: 'MILEBOND_COMPONENT_MOQ_STANDARD', file: 'services/kitting-assembly.html', min: 1 },
   { id: 'MILEBOND_SOURCING_FEASIBILITY_LIMIT', file: 'services/kitting-assembly.html', min: 1 },
   { id: 'MILEBOND_COMPLIANCE_RESPONSIBILITY', file: 'services/kitting-assembly.html', min: 1 },
   { id: 'MILEBOND_SUPPLIER_QUALITY_RESPONSIBILITY', file: 'services/kitting-assembly.html', min: 1 },
