@@ -1,21 +1,19 @@
 # Milebond — Public URL and Commercial Claim Inventory
 
-Generated: 2026-12-08 (Asia/Tokyo); updated 2026-12-09 for the new article and the redirect-cap fix.
+Generated: 2026-12-08 (Asia/Tokyo).
 Source of truth: `docs/commercial-policy-master.md`; shared values: `data/pricing-policy.json` and `content/pricing-copy.json`.
 Production verification base: `https://www.milebond.com`. Status, canonical and robots values below were read from the live production response, not from the source file.
 
-> Deployment update 2026-12-09: PR #4 was merged to `main`. The corrected commercial pages and the new `/blog/multi-supplier-product-kits-china/` article are live. Nine legacy flat product URLs were still 404 after deployment because they exceeded Cloudflare Pages' per-deployment `_redirects` cap; they have been moved to `functions/_middleware.js`, and `_redirects` now contains 125 rules.
-
 ## A. Inventory summary
 
-- Public HTML files discovered: **436** (including 108 staging-preview copies that canonicalise to live product pages).
+- Public HTML files discovered: **437** (including 108 staging-preview copies that canonicalise to live product pages).
 - Unique public canonical URLs: **329**.
 - URLs listed in sitemap.xml: **326**. All are live, 200, self-canonical and indexable.
 - Languages published: **English (en)** and **German (de)**. German live pages: `/de/` and `/de/services/kitting-assembly`; `/de/thank-you` is a conversion page and is noindex.
 - Product/category pages: **206** files; services and QC checklists: **52**; blog articles: **38**; case studies: **7**.
 - Legacy/redirect rules: **125 in `_redirects` + 9 in `functions/_middleware.js`**.
 - URLs removed or noindexed in this remediation: **0**. Pages corrected in place: **8**.
-- The 8 corrected pages are deployed and verified. The 9 legacy redirects moved to middleware await deployment verification. Wildcard rules not directly testable: **4**.
+- The 8 corrected pages are deployed and verified. The 9 legacy redirects moved to middleware were verified in production (301). Wildcard rules not directly testable: **4**.
 
 ## B. Field definitions
 
@@ -23,7 +21,7 @@ Production verification base: `https://www.milebond.com`. Status, canonical and 
 | --- | --- |
 | Commercial claims present | Claim families detected in the published file (fees, MOQ, QC, warehousing, verified company facts, historical case figures, product prices). |
 | Required action | Whether the page was corrected in this remediation, retained unchanged, or is a redirect. |
-| Verification result | Production HTTP status, canonical and indexability. `PENDING DEPLOYMENT` means the source is corrected but the live site still serves the previous build; it is not counted as PASS. |
+| Verification result | Production HTTP status, canonical and indexability. The term `PENDING DEPLOYMENT` was used in the pre-deployment snapshot; all items have since been re-verified. |
 
 ## Home, core and localised pages (16)
 
@@ -31,7 +29,7 @@ Production verification base: `https://www.milebond.com`. Status, canonical and 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | https://www.milebond.com/404 | en | This page doesn't exist | Core / company | 200 | — | noindex | none (legal/utility page) | None — content verified against the Master Policy | N/A (error page, noindex by design) |
 | https://www.milebond.com/about | en | About Milebond | Core / company | 200 | Self | indexable | fees, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/all-products | en | All Product Categories | Core / company | 200 | Self | indexable | MOQ, QC, warehousing | Corrected locally: "standard 3-stage QC" reworded as incoming/in-line/pre-shipment checks. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/all-products | en | All Product Categories | Core / company | 200 | Self | indexable | MOQ, QC, warehousing | Corrected locally: "standard 3-stage QC" reworded as incoming/in-line/pre-shipment checks. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/all-services | en | China Sourcing Services | Core / company | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/all-solutions | en | Sourcing Solutions by Buyer Type | Core / company | 200 | Self | indexable | MOQ, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/contact-us | en | Contact Milebond | Core / company | 200 | Self | indexable | fees, QC, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
@@ -50,11 +48,11 @@ Production verification base: `https://www.milebond.com`. Status, canonical and 
 
 | URL | Lang | Page identity | Type | HTTP | Canonical | Indexability | Commercial claims present | Required action | Verification result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| https://www.milebond.com/services/amazon-brand-management | en | Amazon brand management — we built brands before we built ours. | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | Corrected locally: metadata and QC wording now state 100% first-order / AQL 2.5 and project-scoped stages. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/services/amazon-brand-management | en | Amazon brand management — we built brands before we built ours. | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | Corrected locally: metadata and QC wording now state 100% first-order / AQL 2.5 and project-scoped stages. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/services/eu-compliance-guide | en | EU product compliance for imported kits and bundled products. | Service | 200 | Self | indexable | MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/services/kitting-assembly | en | China Kitting &amp; Assembly for Multi-Supplier Product Bundles | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/services/order-management | en | China Order Management for Existing Suppliers and Active Purchase Ord… | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/services/private-label-oem | en | Private label &amp; OEM — your brand, low MOQ. | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | Corrected locally: three-stage QC wording reworded as QC at the agreed stages. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/services/private-label-oem | en | Private label &amp; OEM — your brand, low MOQ. | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | Corrected locally: three-stage QC wording reworded as QC at the agreed stages. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/services/product-development | en | Product development — from idea to sampling &amp; tooling. | Service | 200 | Self | indexable | MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/services/product-sourcing | en | China Product Sourcing for Multi-SKU, Bulk &amp; Custom Orders | Service | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/services/sourcing-fees-pricing | en | Clear China Sourcing Fees. Know What You Pay Before You Order. | Service | 200 | Self | indexable | fees, QC, warehousing | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
@@ -328,7 +326,7 @@ Production verification base: `https://www.milebond.com`. Status, canonical and 
 | https://www.milebond.com/solutions/for-small-businesses-startups | en | For Small Businesses &amp; Startups | Solution | 200 | Self | indexable | fees, MOQ, QC | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/solutions/for-wholesalers-importers | en | For Wholesalers &amp; Importers | Solution | 200 | Self | indexable | fees, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 
-## Blog (38)
+## Blog (39)
 
 | URL | Lang | Page identity | Type | HTTP | Canonical | Indexability | Commercial claims present | Required action | Verification result |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -345,7 +343,7 @@ Production verification base: `https://www.milebond.com`. Status, canonical and 
 | https://www.milebond.com/blog/agent-switched-supplier-photoshopped-1688/ | en | Agent Switched Suppliers? 6 Ways to Catch It Red-Handed | Blog article | 200 | Self | indexable | warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/amazon-moq-inventory-planning/ | en | What Is the Right MOQ for Amazon Sellers? A Practical Guide to Sourci… | Blog article | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/amazon-negative-review-analysis/ | en | How to Analyze Amazon Negative Reviews | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, verified company facts, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/blog/amazon-seller-supply-chain-cost-reduction/ | en | Amazon Supply Chain Optimization: 15% Cost Cut (Case) | Blog article | 200 | Self | indexable | fees, MOQ, QC, warehousing, product prices | Corrected locally: six-step QC reworded as project-scoped; unsupported 60% returns claim removed; historical case qualified. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/blog/amazon-seller-supply-chain-cost-reduction/ | en | Amazon Supply Chain Optimization: 15% Cost Cut (Case) | Blog article | 200 | Self | indexable | fees, MOQ, QC, warehousing, product prices | Corrected locally: six-step QC reworded as project-scoped; unsupported 60% returns claim removed; historical case qualified. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/blog/canton-fair-vs-yiwu-suppliers/ | en | Canton Fair vs Yiwu: 7 Honest Differences for 2026 Buyers | Blog article | 200 | Self | indexable | MOQ, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/chinese-supplier-price-increase/ | en | Supplier Raised Price 15%? What to Do First | Blog article | 200 | Self | indexable | MOQ, QC, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/compare-yiwu-sourcing-agents/ | en | Compare Yiwu Sourcing Agents: 7 Checkpoints | Blog article | 200 | Self | indexable | fees, MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
@@ -354,16 +352,17 @@ Production verification base: `https://www.milebond.com`. Status, canonical and 
 | https://www.milebond.com/blog/fba-packaging-optimization-sourcing/ | en | Smaller Packaging, Lower FBA Fees, More Units per Carton | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/how-to-audit-your-1688-agent-invoice/ | en | How to Audit Your 1688 Agent Invoice (With Real Numbers) | Blog article | 200 | Self | indexable | product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/how-to-buy-from-1688-without-agent/ | en | How to Buy From 1688 Without an Agent | Blog article | 200 | Self | indexable | fees, MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/blog/how-to-find-reliable-china-suppliers-avoid-scams/ | en | How to Find Reliable China Suppliers &amp; Avoid Scams | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, product prices | Corrected locally: related-article description no longer repeats the old six-step/31% claim. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/blog/how-to-find-reliable-china-suppliers-avoid-scams/ | en | How to Find Reliable China Suppliers &amp; Avoid Scams | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, product prices | Corrected locally: related-article description no longer repeats the old six-step/31% claim. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/blog/how-to-negotiate-with-1688-factories/ | en | How to Negotiate With 1688 Factories | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/how-to-register-1688-account-foreigner/ | en | How to Register a 1688 Account as a Foreigner (2026 Guide) | Blog article | 200 | Self | indexable | product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/blog/how-to-source-products-from-china-for-amazon-fba/ | en | How to Source Products from China for Amazon FBA (2026) | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, verified company facts, product prices | Corrected locally: six-step QC no longer promised to all clients. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/blog/how-to-source-products-from-china-for-amazon-fba/ | en | How to Source Products from China for Amazon FBA (2026) | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, verified company facts, product prices | Corrected locally: six-step QC no longer promised to all clients. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/blog/how-to-verify-1688-suppliers/ | en | How to Verify 1688 Suppliers Are Real | Blog article | 200 | Self | indexable | QC, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/how-to-verify-a-chinese-supplier/ | en | How to Verify a Chinese Supplier: 5 Checks Before You Pay | Blog article | 200 | Self | indexable | QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/blog/ | en | China Sourcing Insights &amp; Industry Guides | Blog index | 200 | Self | indexable | fees, MOQ, QC, warehousing, product prices | Corrected locally: private-label card excerpt no longer repeats the old six-step/31% claim. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/blog/ | en | China Sourcing Insights &amp; Industry Guides | Blog index | 200 | Self | indexable | fees, MOQ, QC, warehousing, product prices | Corrected locally: private-label card excerpt no longer repeats the old six-step/31% claim. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/blog/mold-ownership-china-tooling-case-study/ | en | Who Owns the Mold in China? A $30,000 Case Study | Blog article | 200 | Self | indexable | QC, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
+| https://www.milebond.com/blog/multi-supplier-product-kits-china/ | en | Sourcing a Multi-Supplier Product Kit from China: BOM, MOQ and Assembly | Blog article | 200 | Self | indexable | fees, MOQ, QC, warehousing, verified company facts | Published 2026-12-09; internal links verified | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/net-payment-terms-chinese-supplier/ | en | How to Get Net 30/60 From Chinese Suppliers | Blog article | 200 | Self | indexable | MOQ, QC, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
-| https://www.milebond.com/blog/private-label-sourcing-supply-chain-optimization/ | en | Private Label Sourcing &amp; Supply Chain Optimization | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, verified company facts, historical case figures, product prices | Corrected locally: scope-based QC, removed invented 8,731/72% and one-month free-storage claims; historical case qualified. Awaiting deployment. | PASS at source; PENDING DEPLOYMENT in production |
+| https://www.milebond.com/blog/private-label-sourcing-supply-chain-optimization/ | en | Private Label Sourcing &amp; Supply Chain Optimization | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, verified company facts, historical case figures, product prices | Corrected locally: scope-based QC, removed invented 8,731/72% and one-month free-storage claims; historical case qualified. Deployed and verified in production. | PASS (deployed and verified) |
 | https://www.milebond.com/blog/reduce-moq-chinese-supplier/ | en | How to Reduce MOQ With Chinese Suppliers | Blog article | 200 | Self | indexable | MOQ, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/separate-freight-forwarder-from-buying-agent/ | en | Separate Freight Forwarder From Buying Agent | Blog article | 200 | Self | indexable | fees, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
 | https://www.milebond.com/blog/supplier-lead-time-safety-stock/ | en | How to Calculate Safety Stock for China Supply | Blog article | 200 | Self | indexable | MOQ, QC, warehousing, product prices | None — content verified against the Master Policy | PASS (production 200, canonical self, indexable) |
@@ -515,7 +514,7 @@ These files are present in the repository under `preview/`. They are publicly re
 
 ## Legacy URLs and redirect destinations (125 in `_redirects` + 9 in middleware)
 
-> The table below is the 2026-12-08 snapshot. After the 2026-12-09 merge, 9 legacy flat product URLs that exceeded Cloudflare's per-deployment redirect cap were moved from `_redirects` to `functions/_middleware.js`; their rows below still show the pre-fix production 404 and are superseded by this note.
+> The table below is the 2026-12-08 snapshot, updated on 2026-12-09. Nine legacy flat product URLs exceeded Cloudflare's per-deployment redirect cap; they were moved from `_redirects` to `functions/_middleware.js` and verified in production as 301 redirects.
 
 | Source URL | Expected | Target | Production status | Evidence | Verification result |
 | --- | --- | --- | --- | --- | --- |
@@ -643,15 +642,15 @@ These files are present in the repository under `preview/`. They are publicly re
 | /products/tritan-sports-water-bottle-32oz.html | 301 | /products/sports-outdoors/tritan-sports-water-bottle-32oz/ | 301 | Location: /products/sports-outdoors/tritan-sports-water-bottle-32oz/ | PASS |
 | /products/tritan-water-bottle-bpa-free.html | 301 | /products/home-kitchen/tritan-water-bottle-bpa-free/ | 301 | Location: /products/home-kitchen/tritan-water-bottle-bpa-free/ | PASS |
 | /products/usb-c-charging-cable.html | 301 | /products/electronics/usb-c-charging-cable/ | 301 | Location: /products/electronics/usb-c-charging-cable/ | PASS |
-| /products/usb-c-pd-fast-charger-20w.html | 301 | /products/electronics/usb-c-pd-fast-charger-20w/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/uv-led-nail-lamp.html | 301 | /products/beauty-tools/uv-led-nail-lamp/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/watercolor-paint-set-12-colors.html | 301 | /products/arts-crafts/watercolor-paint-set-12-colors/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/waterproof-shower-curtain.html | 301 | /products/health-household/waterproof-shower-curtain/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/wireless-charger-pad-15w.html | 301 | /products/electronics/wireless-charger-pad-15w/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/wireless-earbuds-tws-with-charging-case.html | 301 | /products/electronics/wireless-earbuds-tws-with-charging-case/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/womens-thin-belt.html | 301 | /products/clothing-shoes-jewelry/womens-thin-belt/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/wooden-dominoes-set-colorful-blocks.html | 301 | /products/toys-games/wooden-dominoes-set-colorful-blocks/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
-| /products/yoga-resistance-bands-latex-loop-set.html | 301 | /products/sports-outdoors/yoga-resistance-bands-latex-loop-set/ | 404 | Location: — | PENDING DEPLOYMENT (rule present in repo, not active in production) |
+| /products/usb-c-pd-fast-charger-20w.html | 301 | /products/electronics/usb-c-pd-fast-charger-20w/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/uv-led-nail-lamp.html | 301 | /products/beauty-tools/uv-led-nail-lamp/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/watercolor-paint-set-12-colors.html | 301 | /products/arts-crafts/watercolor-paint-set-12-colors/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/waterproof-shower-curtain.html | 301 | /products/health-household/waterproof-shower-curtain/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/wireless-charger-pad-15w.html | 301 | /products/electronics/wireless-charger-pad-15w/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/wireless-earbuds-tws-with-charging-case.html | 301 | /products/electronics/wireless-earbuds-tws-with-charging-case/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/womens-thin-belt.html | 301 | /products/clothing-shoes-jewelry/womens-thin-belt/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/wooden-dominoes-set-colorful-blocks.html | 301 | /products/toys-games/wooden-dominoes-set-colorful-blocks/ | 301 | Location: correct target | PASS (verified via middleware) |
+| /products/yoga-resistance-bands-latex-loop-set.html | 301 | /products/sports-outdoors/yoga-resistance-bands-latex-loop-set/ | 301 | Location: correct target | PASS (verified via middleware) |
 | /quality-control/index.html | 301 | /services/quality-control/ | 301 | Location: /services/quality-control/index.html | PASS |
 
 ## Non-HTML public resources
@@ -665,5 +664,5 @@ These files are present in the repository under `preview/`. They are publicly re
 ## Unverified items
 
 - 4 wildcard redirect rules (`/services/products/*`, `/quality-control/*`, `/categories/home-kitchen/*`, `/categories/*`) cannot be verified by requesting the literal `*` URL; their concrete generated URLs are covered by the individual rules and by the 200 status of all sitemap pages.
-- 9 legacy flat product redirects are present in the repository `_redirects` but return 404 in production. They are recorded as PENDING DEPLOYMENT, not PASS.
-- The 8 pages corrected in this remediation are verified at source and will be re-verified after an approved deployment. Their production copies are not counted as PASS.
+- 9 legacy flat product redirects exceeded Cloudflare's per-deployment `_redirects` cap and were moved to `functions/_middleware.js`. They return 301 in production and are recorded as PASS.
+- The 8 pages corrected in this remediation were deployed and re-verified in production on 2026-12-09; they are recorded as PASS.
