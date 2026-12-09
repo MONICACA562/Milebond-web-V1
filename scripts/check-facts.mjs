@@ -176,7 +176,14 @@ const claimRules = [
   { id: 'first/single-carton MOQ guarantee', re: /(from|starting from|start from|start at)[^.<]{0,20}(the\s+)?(very\s+)?(first|one|1|single)[^.<]{0,10}carton/i },
   { id: 'universal custom MOQ', re: /(all|every)[^.<]{0,80}(custom|customi[sz]|OEM)[^.<]{0,50}(100|100-piece|100 pcs)/i },
   { id: 'first-order AQL contradiction', re: /first[-\s]?order[^.<]{0,60}AQL/i, excludes: /100\s*%|repeat/i },
-  { id: 'AQL zero-defect guarantee', re: /AQL[^<]{0,40}(guarantees?|guaranteed)[^<]{0,30}(zero|no|0)\s*defects?|(zero|no|0)\s*defects?[^<]{0,30}guarantee/i }
+  { id: 'AQL zero-defect guarantee', re: /AQL[^<]{0,40}(guarantees?|guaranteed)[^<]{0,30}(zero|no|0)\s*defects?|(zero|no|0)\s*defects?[^<]{0,30}guarantee/i },
+  { id: 'one-month free storage promise', re: /(one|1)[-\s]?month[^.<]{0,50}free\s+(warehous|storage)|free\s+(warehous|storage)[^.<]{0,40}(one|1)[-\s]?month/i },
+  { id: 'unverified repeat-order statistic', re: /\b8,731\b|\b72\s*%[^.<]{0,50}(test|repeat)[-\s]?order|repeat[-\s]?order products[^.<]{0,50}\b72\s*%/i },
+  { id: 'unverified first-pass performance claim', re: /100\s*%\s*first-pass|first-pass rate/i },
+  { id: 'universal six-stage QC', re: /(six|6)[-\s]?(step|stage)[^.<]{0,70}(every order|all (our )?clients|all orders)|((every order|all (our )?clients|all orders)[^.<]{0,70}(six|6)[-\s]?(step|stage)[^.<]{0,20}QC)/i },
+  { id: 'unqualified zero-defect promise', re: /\bzero defects\b|\bno defects\b|\b0 defects\b/i, excludes: /does not mean|not mean|not a guarantee|not guaranteed|critical\s*\(?\s*(0|zero|no)\s*defects?/i },
+  { id: 'unsupported 800 sqm warehouse', re: /\b800\s*(sqm|m²|square\s*met)/i },
+  { id: 'unsupported 50+ brand count', re: /\b50\+\s*(amazon\s*)?brands/i }
 ];
 const feeTerms = /(fee|commission|service charge|order management|sourcing)/i;
 
@@ -215,6 +222,32 @@ files.forEach(file => {
         claimWarnings++;
         warn(`HISTORICAL/COMPETITOR REFERENCE — ${rule.id} at ${where} — "${snippet}" — verify it is not Milebond's current policy`);
       }
+    });
+  });
+});
+
+// Global blocking guards: invented commercial statistics must not appear anywhere,
+// including blogs and case studies. Historical case figures are allowed only when
+// they are explicitly labelled as project-specific, not as standard guarantees.
+const globalBlockingRules = [
+  { id: 'invented repeat-order statistic', re: /\b8,731\b|\b72\s*%[^.<]{0,50}(test|repeat)[-\s]?order|repeat[-\s]?order products[^.<]{0,50}\b72\s*%/i },
+  { id: 'invented first-pass performance rate', re: /100\s*%\s*first-pass|first-pass rate/i },
+  { id: 'one-month free storage promise', re: /(one|1)[-\s]?month[^.<]{0,50}free\s+(warehous|storage)|free\s+(warehous|storage)[^.<]{0,40}(one|1)[-\s]?month/i },
+  { id: 'unqualified zero-defect promise', re: /\bzero defects\b|\bno defects\b|\b0 defects\b/i, excludes: /does not mean|not mean|not a guarantee|not guaranteed|critical\s*\(?\s*(0|zero|no)\s*defects?/i },
+  { id: 'unsupported 800 sqm warehouse', re: /\b800\s*(sqm|m²|square\s*met)/i },
+  { id: 'unsupported 50+ brand count', re: /\b50\+\s*(amazon\s*)?brands/i }
+];
+let globalBlockingFailures = 0;
+files.forEach(file => {
+  const rel = relOf(file);
+  if (excluded.has(path.basename(file))) return;
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  lines.forEach((line, index) => {
+    globalBlockingRules.forEach(rule => {
+      if (rule.excludes && rule.excludes.test(line)) return;
+      if (!rule.re.test(line)) return;
+      globalBlockingFailures++;
+      fail(`GLOBAL BLOCKING CLAIM — ${rule.id} at ${rel}:${index + 1} — "${line.trim().replace(/\s+/g, ' ').slice(0, 180)}"`);
     });
   });
 });
@@ -266,6 +299,23 @@ const conflictSelfTests = [
   ['USD 50 mislabel guard', () => isUsd50Mislabel('Full Sourcing fee is USD 50 per order.')]
 ];
 conflictSelfTests.forEach(([label, test]) => ok(test(), `conflict rule detects: ${label}`));
+
+const globalRuleById = (id) => globalBlockingRules.find(rule => rule.id === id);
+const globalDetects = (id, sample) => {
+  const rule = globalRuleById(id);
+  if (!rule) return false;
+  if (rule.excludes && rule.excludes.test(sample)) return false;
+  return rule.re.test(sample);
+};
+[
+  ['invented repeat-order statistic', 'We have 8,731 repeat-order products in our system.'],
+  ['invented first-pass performance rate', 'Our first-pass rate is 100%.'],
+  ['one-month free storage promise', 'One month free warehousing for every order.'],
+  ['unqualified zero-defect promise', 'Zero defects, guaranteed.'],
+  ['unsupported 800 sqm warehouse', 'Our 800 sqm warehouse.'],
+  ['unsupported 50+ brand count', 'We have served 50+ brands.']
+].forEach(([label, sample]) => ok(globalDetects(label, sample), `global rule detects: ${label}`));
+ok(!globalDetects('unqualified zero-defect promise', 'AQL 2.5 does not mean zero defects.'), 'global zero-defect rule allows the approved caveat');
 
 // Negative controls: approved wording must not trigger the same guards.
 ok(!isOmPercentage('Order Management is charged at USD 50 per order.'), 'approved Order Management wording passes the percentage guard');
@@ -326,6 +376,9 @@ if (policy) {
   ok(!!policy.moq_policy, 'Master Policy: MOQ policy is present');
   ok((policy.quality_policy?.first_order || '').includes('100%'), 'Master Policy: first order is 100% inspection');
   ok((policy.quality_policy?.repeat_order || '').includes('AQL 2.5'), 'Master Policy: repeat orders use AQL 2.5');
+  ok((policy.quality_policy?.boundaries || []).some(b => /AQL 2\.5 does not mean zero defects/i.test(b)), 'Master Policy: AQL 2.5 is not a zero-defect promise');
+  ok((policy.moq_policy?.forbidden_claims || []).some(c => /one carton/i.test(c)), 'Master Policy: no universal one-carton MOQ');
+  ok(/no fixed free-storage/i.test(policy.published_service_prices?.warehousing?.note || ''), 'Master Policy: no fixed free-storage period');
 }
 const copy = readJson(path.join(ROOT, 'content', 'pricing-copy.json'));
 if (copy) {
@@ -339,7 +392,7 @@ files.forEach(file => {
   if (excluded.has(path.basename(file))) return;
   const html = fs.readFileSync(file, 'utf8');
   const canonicalCount = (html.match(/<link[^>]*rel=["']canonical["']/g) || []).length;
-  ok(canonicalCount <= 1, `${rel} has at most one canonical declaration (found ${canonicalCount})`);
+  ok(canonicalCount === 1, `${rel} has exactly one canonical declaration (found ${canonicalCount})`);
 });
 
 const redirectFile = path.join(ROOT, '_redirects');
@@ -364,7 +417,26 @@ if (fs.existsSync(redirectFile)) {
   });
 }
 
-// ---------- 7. Published-page policy checks ----------
+// ---------- 7. JSON-LD integrity ----------
+let jsonLdBlocks = 0;
+files.forEach(file => {
+  const rel = relOf(file);
+  if (excluded.has(path.basename(file))) return;
+  const html = fs.readFileSync(file, 'utf8');
+  const blocks = [...html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  blocks.forEach((block, index) => {
+    jsonLdBlocks++;
+    try {
+      const parsed = JSON.parse(block[1]);
+      ok(!!parsed['@context'], `${rel} JSON-LD block ${index + 1} has @context`);
+      ok(!!(parsed['@type'] || parsed['@graph']), `${rel} JSON-LD block ${index + 1} has @type or @graph`);
+    } catch (e) {
+      fail(`${rel} JSON-LD block ${index + 1} is not valid JSON: ${e.message}`);
+    }
+  });
+});
+
+// ---------- 8. Published-page policy checks ----------
 const readText = (rel) => {
   const file = path.join(ROOT, rel);
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
@@ -387,7 +459,19 @@ const mustNotContain = [
   ['tools/landed-cost-calculator/index.html', /Sourcing fee \(USD 50\/order\)/i, 'no universal USD 50 sourcing fee label'],
   ['all-services.html', /Consolidation included in orders we manage/i, 'no implication that all consolidation is universally included'],
   ['_redirects', /services\/products\/all-products\.html \/services\/product-sourcing/, 'historical all-products URL must not point to Product Sourcing'],
-  ['llms.txt', /20 calendar days/i, 'no 20-day storage claim']
+  ['llms.txt', /20 calendar days/i, 'no 20-day storage claim'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', /\b8,731\b/i, 'no invented repeat-order statistic'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', /six-step/i, 'no six-step QC presented as the standard process'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', /free warehousing/i, 'no free-warehousing promise'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', /100\s*%\s*first-pass/i, 'no first-pass performance claim'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', /zero defects/i, 'no zero-defect claim'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', /(one|1)[-\s]?month[^.<]{0,40}free/i, 'no one-month free-storage claim'],
+  ['blog/amazon-seller-supply-chain-cost-reduction/index.html', /six-step/i, 'no six-step QC presented as the standard process'],
+  ['blog/amazon-seller-supply-chain-cost-reduction/index.html', /60\s*%\s*fewer quality returns/i, 'no unsupported returns-reduction claim'],
+  ['blog/how-to-source-products-from-china-for-amazon-fba/index.html', /six-step QC process for all our clients/i, 'no six-step QC promised to all clients'],
+  ['services/amazon-brand-management.html', /three-stage QC/i, 'QC stages described according to project scope, not a fixed universal stage count'],
+  ['services/private-label-oem.html', /Three-stage QC/i, 'QC stages described according to project scope, not a fixed universal stage count'],
+  ['all-products.html', /standard 3-stage QC/i, 'no fixed 3-stage QC presented as the standard for every order']
 ];
 mustNotContain.forEach(([rel, re, label]) => {
   ok(!re.test(readText(rel)), `${rel}: ${label}`);
@@ -424,7 +508,13 @@ const mustContain = [
   ['docs/commercial-policy-master.md', '8%–10%', 'Master Policy locks OEM at 8%–10%'],
   ['docs/commercial-policy-master.md', 'AQL 2.5', 'Master Policy locks repeat-order AQL 2.5'],
   ['docs/commercial-policy-master.md', 'No universal fixed number of free storage days', 'Master Policy forbids universal free-storage days'],
-  ['tools/landed-cost-calculator/index.html', 'Order Management fee', 'landed-cost calculator labels the USD 50 input as Order Management']
+  ['tools/landed-cost-calculator/index.html', 'Order Management fee', 'landed-cost calculator labels the USD 50 input as Order Management'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', 'no fixed free-storage period is promised', 'blog states that no fixed free-storage period is promised'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', 'not a standard guarantee', 'blog labels the historical case result as project-specific'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', 'AQL 2.5', 'blog states the AQL 2.5 repeat-order standard'],
+  ['blog/private-label-sourcing-supply-chain-optimization/index.html', 'end-to-end quality control scoped per project', 'blog metadata uses project-scoped QC wording'],
+  ['blog/amazon-seller-supply-chain-cost-reduction/index.html', 'Project-Scoped QC', 'amazon-seller blog uses project-scoped QC wording'],
+  ['blog/how-to-source-products-from-china-for-amazon-fba/index.html', 'end-to-end QC process scoped to the project', 'how-to-source blog uses project-scoped QC wording']
 ];
 mustContain.forEach(([rel, text, label]) => {
   ok(readText(rel).includes(text), label);
@@ -435,6 +525,7 @@ console.log('Milebond i18n and commercial policy check');
 console.log(`  pages scanned: ${files.length}`);
 console.log(`  live locales: ${liveLocales.join(', ') || 'none'}`);
 console.log(`  checks: ${checks}`);
+console.log(`  JSON-LD blocks parsed: ${jsonLdBlocks}`);
 console.log(`  outdated current claims: ${claimFailures}`);
 console.log(`  historical/competitor references to review: ${claimWarnings}`);
 warnings.forEach(w => console.log('  WARN  ' + w));

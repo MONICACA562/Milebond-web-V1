@@ -55,6 +55,28 @@ Factory audits, samples, warehousing, kitting and assembly, special inspection, 
 
 Historical case studies that describe an actual past transaction may keep their historical figures only when the page clearly labels them as historical. They must not be read as the current standard policy.
 
+### 1.6 Business proof and numerical claims
+
+Approved company facts:
+
+- Warehouse: **1,000+ sqm** in the Yiwu–Jinhua area.
+- Amazon brands served: **40+ cumulatively**, always described as cumulative brands served, never as active clients or as a ranking.
+- Team supply-chain experience: **10+ years**, never described as the age of the company.
+
+Do not publish any of the following unless the owner has approved a verifiable source:
+
+- A 50+ brand count.
+- An 800 sqm warehouse.
+- Invented repeat-order quantities or percentages (for example an “8,731 repeat-order products / 72%” statistic).
+- Invented inspection pass rates, first-pass rates or zero-defect rates.
+- Unsupported cost-saving percentages, rating changes, return-rate reductions or other customer outcomes.
+
+A historical customer case may contain project-specific facts, but those facts must be clearly labelled as historical/project-specific and must not become a general commercial guarantee. Aggregate statistics may not be inferred from a single case.
+
+### 1.7 Inspection-stage wording
+
+Incoming inspection, during-production inspection, assembly inspection, final inspection and loading supervision are operational stages, not automatic inclusions in every order. Published descriptions must state that the applicable stages are agreed per project. A fixed “three-stage” or “six-step” label must not be used to imply that every managed order automatically receives every possible inspection stage.
+
 ---
 
 ## 2. MOQ policy
@@ -190,4 +212,8 @@ Automated coverage includes:
 - No universal one-carton, first-carton or single-carton MOQ guarantee exists in published copy.
 - No universal 20-day free-storage guarantee exists in published copy.
 - First-order QC is 100%; repeat orders are AQL 2.5; every managed order includes a QC report; AQL 2.5 is not described as zero defects.
+- Invented aggregate statistics, first-pass rates, one-month free-storage promises, 800 sqm warehouse claims and 50+ brand counts are blocked sitewide.
+- A universal six-step / six-stage QC promise is blocked; inspection stages must be scoped per project.
+- Every published page has exactly one canonical declaration.
+- Every JSON-LD block parses and retains `@context` / `@type`.
 - Canonical tags, redirects and sitemap entries remain consistent.
