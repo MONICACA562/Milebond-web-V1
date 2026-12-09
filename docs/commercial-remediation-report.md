@@ -210,7 +210,7 @@ Verified examples:
 - `/case-studies/` → `301 /case-studies`
 - `/index-legacy.html` → `301 /`
 
-The 9 failures are the last nine legacy flat product redirects in `_redirects` (from `/products/usb-c-pd-fast-charger-20w.html` to `/products/yoga-resistance-bands-latex-loop-set.html`). The rules exist in the repository; production returns 404, which indicates the live deployment predates those rules. Recorded as **PENDING DEPLOYMENT**, not PASS.
+The 9 failures are the last nine legacy flat product redirects in `_redirects` (from `/products/usb-c-pd-fast-charger-20w.html` to `/products/yoga-resistance-bands-latex-loop-set.html`). After the merge and production deployment they still returned 404, which identified a Cloudflare Pages per-deployment `_redirects` cap: rules beyond the cap are silently ignored. The 9 URLs have been moved to `functions/_middleware.js`, `_redirects` now contains 125 rules, and a commented list in `_redirects` records the move. The fix is recorded as **PENDING DEPLOYMENT VERIFICATION**, not PASS.
 
 ### D.5 Multilingual verification
 
@@ -251,7 +251,7 @@ Assessment:
 
 - Branch protection is real, not documentary. Direct pushes, force pushes and deletion are blocked on `main`; the commercial check is required and strict.
 - The remaining gap is that required approvals are 0. In a single-owner repository GitHub does not allow self-approval, so a collaborator with write access could open and merge a PR once `check` passes. Owner approval therefore remains procedural through `commercial-policy-change-control.md`, not enforced by a second GitHub reviewer.
-- Deployment protection cannot be marked fully complete because the Cloudflare Pages project configuration was not accessible. The 9 stale redirects are evidence that production is not automatically identical to the repository HEAD.
+- Deployment protection cannot be marked fully complete because the Cloudflare Pages project configuration was not accessible. The 9 stale redirects revealed a per-deployment redirect cap; they are now handled in `functions/_middleware.js` and await deployment verification.
 
 ---
 
@@ -317,7 +317,7 @@ Temporary inventory and verification scripts were removed before completion; onl
 | 9. Owner approval mandatory for policy changes | PASS procedurally; GitHub required approvals = 0 |
 | 10. Branch protection actually enabled and effective | PASS for direct push/force-push/deletion; approval requirement partial |
 | 11. Production deployment cannot bypass the protected release path | PARTIALLY VERIFIED — Cloudflare Pages settings UNVERIFIED |
-| 12. Production HTML and redirects independently verified | PASS for 325 sitemap pages; 9 redirects PENDING DEPLOYMENT |
+| 12. Production HTML and redirects independently verified | PASS for 325 sitemap pages; 9 legacy redirects moved to middleware, re-verify after deployment |
 | 13. Build and tests pass | Local validator PASS; remote CI UNVERIFIED |
 | 14. No unresolved P0 commercial conflicts remain | PASS in source; production deployment pending |
 

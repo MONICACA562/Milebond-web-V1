@@ -156,15 +156,19 @@
 /products/tritan-sports-water-bottle-32oz.html /products/sports-outdoors/tritan-sports-water-bottle-32oz/ 301
 /products/tritan-water-bottle-bpa-free.html /products/home-kitchen/tritan-water-bottle-bpa-free/ 301
 /products/usb-c-charging-cable.html /products/electronics/usb-c-charging-cable/ 301
-/products/usb-c-pd-fast-charger-20w.html /products/electronics/usb-c-pd-fast-charger-20w/ 301
-/products/uv-led-nail-lamp.html /products/beauty-tools/uv-led-nail-lamp/ 301
-/products/watercolor-paint-set-12-colors.html /products/arts-crafts/watercolor-paint-set-12-colors/ 301
-/products/waterproof-shower-curtain.html /products/health-household/waterproof-shower-curtain/ 301
-/products/wireless-charger-pad-15w.html /products/electronics/wireless-charger-pad-15w/ 301
-/products/wireless-earbuds-tws-with-charging-case.html /products/electronics/wireless-earbuds-tws-with-charging-case/ 301
-/products/womens-thin-belt.html /products/clothing-shoes-jewelry/womens-thin-belt/ 301
-/products/wooden-dominoes-set-colorful-blocks.html /products/toys-games/wooden-dominoes-set-colorful-blocks/ 301
-/products/yoga-resistance-bands-latex-loop-set.html /products/sports-outdoors/yoga-resistance-bands-latex-loop-set/ 301
+
+# Cloudflare Pages applies a per-deployment redirect cap and silently ignores
+# rules beyond it. The nine legacy product URLs below are therefore handled by
+# functions/_middleware.js instead. Keep this list and that map in sync.
+# /products/usb-c-pd-fast-charger-20w.html
+# /products/uv-led-nail-lamp.html
+# /products/watercolor-paint-set-12-colors.html
+# /products/waterproof-shower-curtain.html
+# /products/wireless-charger-pad-15w.html
+# /products/wireless-earbuds-tws-with-charging-case.html
+# /products/womens-thin-belt.html
+# /products/wooden-dominoes-set-colorful-blocks.html
+# /products/yoga-resistance-bands-latex-loop-set.html
 
 # Old QC checklist-library index (retired 2026-11-13).
 /quality-control/index.html /services/quality-control/ 301

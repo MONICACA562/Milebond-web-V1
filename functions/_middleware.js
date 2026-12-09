@@ -3,8 +3,29 @@
    so these paths are blocked at the edge instead. */
 const INTERNAL_PREFIXES = ['/docs', '/scripts', '/blog-next'];
 
+/* Cloudflare Pages silently ignores _redirects rules beyond its per-deployment
+   cap. These nine legacy flat product URLs sit past that cap, so they are
+   handled here. Keep in sync with the commented list in /_redirects. */
+const LEGACY_PRODUCT_REDIRECTS = {
+  '/products/usb-c-pd-fast-charger-20w.html': '/products/electronics/usb-c-pd-fast-charger-20w/',
+  '/products/uv-led-nail-lamp.html': '/products/beauty-tools/uv-led-nail-lamp/',
+  '/products/watercolor-paint-set-12-colors.html': '/products/arts-crafts/watercolor-paint-set-12-colors/',
+  '/products/waterproof-shower-curtain.html': '/products/health-household/waterproof-shower-curtain/',
+  '/products/wireless-charger-pad-15w.html': '/products/electronics/wireless-charger-pad-15w/',
+  '/products/wireless-earbuds-tws-with-charging-case.html': '/products/electronics/wireless-earbuds-tws-with-charging-case/',
+  '/products/womens-thin-belt.html': '/products/clothing-shoes-jewelry/womens-thin-belt/',
+  '/products/wooden-dominoes-set-colorful-blocks.html': '/products/toys-games/wooden-dominoes-set-colorful-blocks/',
+  '/products/yoga-resistance-bands-latex-loop-set.html': '/products/sports-outdoors/yoga-resistance-bands-latex-loop-set/'
+};
+
 export async function onRequest(context) {
   const { pathname } = new URL(context.request.url);
+
+  const legacyProductTarget = LEGACY_PRODUCT_REDIRECTS[pathname];
+  if (legacyProductTarget) {
+    return Response.redirect(new URL(legacyProductTarget, context.request.url).toString(), 301);
+  }
+
   if (INTERNAL_PREFIXES.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'))) {
     return new Response('Not found', {
       status: 404,

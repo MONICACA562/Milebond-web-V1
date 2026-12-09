@@ -417,6 +417,25 @@ if (fs.existsSync(redirectFile)) {
   });
 }
 
+// Legacy flat-product redirects that exceed Cloudflare Pages' per-deployment
+// _redirects cap are handled by functions/_middleware.js. Keep both in sync.
+const middlewarePath = path.join(ROOT, 'functions', '_middleware.js');
+const middlewareSource = fs.existsSync(middlewarePath) ? fs.readFileSync(middlewarePath, 'utf8') : '';
+[
+  '/products/usb-c-pd-fast-charger-20w.html',
+  '/products/uv-led-nail-lamp.html',
+  '/products/watercolor-paint-set-12-colors.html',
+  '/products/waterproof-shower-curtain.html',
+  '/products/wireless-charger-pad-15w.html',
+  '/products/wireless-earbuds-tws-with-charging-case.html',
+  '/products/womens-thin-belt.html',
+  '/products/wooden-dominoes-set-colorful-blocks.html',
+  '/products/yoga-resistance-bands-latex-loop-set.html'
+].forEach(source => {
+  ok(!redirectSources.has(source), `${source} is handled by middleware, not _redirects`);
+  ok(middlewareSource.includes(`'${source}'`), `${source} is mapped in functions/_middleware.js`);
+});
+
 // ---------- 7. JSON-LD integrity ----------
 let jsonLdBlocks = 0;
 files.forEach(file => {
