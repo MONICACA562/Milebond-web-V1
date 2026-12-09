@@ -1,19 +1,21 @@
 # Milebond — Public URL and Commercial Claim Inventory
 
-Generated: 2026-12-08 (Asia/Tokyo).
+Generated: 2026-12-08 (Asia/Tokyo); updated 2026-12-09 for the new article and the redirect-cap fix.
 Source of truth: `docs/commercial-policy-master.md`; shared values: `data/pricing-policy.json` and `content/pricing-copy.json`.
 Production verification base: `https://www.milebond.com`. Status, canonical and robots values below were read from the live production response, not from the source file.
+
+> Deployment update 2026-12-09: PR #4 was merged to `main`. The corrected commercial pages and the new `/blog/multi-supplier-product-kits-china/` article are live. Nine legacy flat product URLs were still 404 after deployment because they exceeded Cloudflare Pages' per-deployment `_redirects` cap; they have been moved to `functions/_middleware.js`, and `_redirects` now contains 125 rules.
 
 ## A. Inventory summary
 
 - Public HTML files discovered: **436** (including 108 staging-preview copies that canonicalise to live product pages).
-- Unique public canonical URLs: **328**.
-- URLs listed in sitemap.xml: **325**. All are live, 200, self-canonical and indexable.
+- Unique public canonical URLs: **329**.
+- URLs listed in sitemap.xml: **326**. All are live, 200, self-canonical and indexable.
 - Languages published: **English (en)** and **German (de)**. German live pages: `/de/` and `/de/services/kitting-assembly`; `/de/thank-you` is a conversion page and is noindex.
-- Product/category pages: **206** files; services and QC checklists: **52**; blog articles: **37**; case studies: **7**.
-- Legacy/redirect rules in `_redirects`: **134**.
+- Product/category pages: **206** files; services and QC checklists: **52**; blog articles: **38**; case studies: **7**.
+- Legacy/redirect rules: **125 in `_redirects` + 9 in `functions/_middleware.js`**.
 - URLs removed or noindexed in this remediation: **0**. Pages corrected in place: **8**.
-- Production redirect rules not yet active (deployment pending): **9**. Wildcard rules not directly testable: **4**. Changed pages not yet deployed: **8**.
+- The 8 corrected pages are deployed and verified. The 9 legacy redirects moved to middleware await deployment verification. Wildcard rules not directly testable: **4**.
 
 ## B. Field definitions
 
@@ -511,7 +513,9 @@ These files are present in the repository under `preview/`. They are publicly re
 | /preview/vivifying-snuffle-mat-pink-yellow.html | https://www.milebond.com/products/pet-supplies/vivifying-snuffle-mat-pink-yellow/ | 200 | Retain as preview; canonical consolidates to the live page | PASS (canonical target 200) |
 | /preview/vivifying-snuffle-mat-yellow-purple.html | https://www.milebond.com/products/pet-supplies/vivifying-snuffle-mat-yellow-purple/ | 200 | Retain as preview; canonical consolidates to the live page | PASS (canonical target 200) |
 
-## Legacy URLs and redirect destinations (134)
+## Legacy URLs and redirect destinations (125 in `_redirects` + 9 in middleware)
+
+> The table below is the 2026-12-08 snapshot. After the 2026-12-09 merge, 9 legacy flat product URLs that exceeded Cloudflare's per-deployment redirect cap were moved from `_redirects` to `functions/_middleware.js`; their rows below still show the pre-fix production 404 and are superseded by this note.
 
 | Source URL | Expected | Target | Production status | Evidence | Verification result |
 | --- | --- | --- | --- | --- | --- |
