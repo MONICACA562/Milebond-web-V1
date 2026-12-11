@@ -158,3 +158,13 @@
 3. 待确认项：Cloudflare 实际部署完成时间、GSC 索引/抓取状态、IndexNow workflow 的实际执行结果、GA4/GSC/Bing 的具体数值。没有这些数据前，不对流量或排名变化做结论。
 
 建议：在拿到第 3 节的 GSC/GA4 数据前，不继续改页面、不发布新版本、不扩展优化范围。14 天节点先做“数据可用性 + Query × Page 归属”检查；28 天节点再做趋势判断。
+
+---
+
+## 6. 后续新增页面（2026-12-11）
+
+2026-12-11 新上线 `https://www.milebond.com/blog/custom-gift-set-moq-packaging-order-quantity/`。该页面晚于本报告 2026-12-09 的快照，因此不并入上面的 12 页基线，单独记录在：
+
+[seo-baseline-addendum-20261211.md](./seo-baseline-addendum-20261211.md)
+
+该附录包含新页面的 Title/H1/内链基线、无同页前值的特殊口径、Query × Landing Page 观察矩阵，以及独立的 14 天（2026-12-25）和 28 天（2027-01-08）复查节点。
