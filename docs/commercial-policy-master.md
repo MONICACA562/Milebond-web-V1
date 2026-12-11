@@ -1,7 +1,7 @@
 # Milebond — Master Commercial Policy
 
 Status: authoritative for every public page, language version, FAQ, metadata and structured-data block.
-Last updated: 2026-12-08.
+Last updated: 2026-12-11.
 Owner: Business owner.
 
 This document is the single source of truth for Milebond's current standard commercial policies.
@@ -119,10 +119,11 @@ A component's low MOQ must not be presented as the guaranteed MOQ of the final c
 ## 3. QC policy
 
 - First production order: **100% inspection**.
-- Repeat orders: **AQL 2.5 sampling inspection**.
+- Repeat orders: **Major AQL 2.5 / Minor AQL 4.0 sampling inspection**.
+- Category ICQ criteria apply a **tighter defect-class acceptance** of CR 0 / MA 1.5 / MI 4.0. This is the acceptance limit for the category, not the repeat-order sampling level.
 - A QC report is included with every managed order.
 - Specialized laboratory testing, certification testing and additional inspection requirements are quoted separately where applicable.
-- AQL 2.5 does not mean zero defects.
+- AQL sampling does not mean zero defects.
 - Repeat orders do not automatically receive 100% inspection.
 - Not every product receives every possible test.
 - Generic three-stage QC descriptions must not contradict the inspection policy above.
@@ -211,7 +212,7 @@ Automated coverage includes:
 - OEM / Private Label always uses 8%–10%.
 - No universal one-carton, first-carton or single-carton MOQ guarantee exists in published copy.
 - No universal 20-day free-storage guarantee exists in published copy.
-- First-order QC is 100%; repeat orders are AQL 2.5; every managed order includes a QC report; AQL 2.5 is not described as zero defects.
+- First-order QC is 100%; repeat orders use Major AQL 2.5 / Minor AQL 4.0 sampling; category ICQ criteria apply a tighter CR 0 / MA 1.5 / MI 4.0 acceptance limit; every managed order includes a QC report; AQL sampling is not described as zero defects.
 - Invented aggregate statistics, first-pass rates, one-month free-storage promises, 800 sqm warehouse claims and 50+ brand counts are blocked sitewide.
 - A universal six-step / six-stage QC promise is blocked; inspection stages must be scoped per project.
 - Every published page has exactly one canonical declaration.
