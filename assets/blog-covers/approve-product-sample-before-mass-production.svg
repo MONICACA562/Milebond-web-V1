@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Ceramic canister with bamboo lid being evaluated during product sample approval before mass production">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf4e7"/>
+      <stop offset="0.6" stop-color="#f3e7d2"/>
+      <stop offset="1" stop-color="#e8d7bb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.3" cy="0.15" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="0.65" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6d8c1"/>
+      <stop offset="1" stop-color="#d3bf9f"/>
+    </linearGradient>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8e2d6"/>
+      <stop offset="0.22" stop-color="#fffdf8"/>
+      <stop offset="0.55" stop-color="#f5efe4"/>
+      <stop offset="0.82" stop-color="#ded5c5"/>
+      <stop offset="1" stop-color="#c9bead"/>
+    </linearGradient>
+    <linearGradient id="ceramic2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#dcd5c8"/>
+      <stop offset="0.3" stop-color="#f8f3e9"/>
+      <stop offset="0.7" stop-color="#e7dfd1"/>
+      <stop offset="1" stop-color="#c4b9a7"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d8b07a"/>
+      <stop offset="0.5" stop-color="#c39357"/>
+      <stop offset="1" stop-color="#a87842"/>
+    </linearGradient>
+    <linearGradient id="bambooSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c89a60"/>
+      <stop offset="1" stop-color="#9d6c38"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef0f1"/>
+      <stop offset="0.45" stop-color="#b9bec2"/>
+      <stop offset="1" stop-color="#7f878c"/>
+    </linearGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5c5c5c"/>
+      <stop offset="1" stop-color="#333333"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7efe0"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#5b4a35" flood-opacity="0.22"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#5b4a35" flood-opacity="0.18"/>
+    </filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <rect x="0" y="430" width="1200" height="245" fill="url(#table)"/>
+  <rect x="0" y="430" width="1200" height="3" fill="#c7b291" opacity="0.7"/>
+
+  <ellipse cx="530" cy="598" rx="420" ry="38" fill="#9b8261" opacity="0.24" filter="url(#blur)"/>
+  <ellipse cx="250" cy="565" rx="120" ry="24" fill="#9b8261" opacity="0.22" filter="url(#blur)"/>
+  <ellipse cx="930" cy="580" rx="160" ry="28" fill="#9b8261" opacity="0.2" filter="url(#blur)"/>
+
+  <!-- Main ceramic canister -->
+  <g filter="url(#shadow)">
+    <ellipse cx="270" cy="552" rx="92" ry="16" fill="#8a7560" opacity="0.35"/>
+    <path d="M190 300c0-14 36-24 80-24s80 10 80 24v226c0 18-36 30-80 30s-80-12-80-30z" fill="url(#ceramic)"/>
+    <ellipse cx="270" cy="300" rx="80" ry="24" fill="#f9f4ea"/>
+    <ellipse cx="270" cy="300" rx="65" ry="18" fill="#e7ddcd"/>
+    <path d="M198 330c18 10 44 14 72 14s54-4 72-14" stroke="#ffffff" stroke-width="6" opacity="0.65" fill="none"/>
+    <path d="M196 400c24 12 58 16 74 16s50-4 74-16" stroke="#cfc4b2" stroke-width="4" opacity="0.5" fill="none"/>
+    <rect x="206" y="360" width="128" height="110" rx="46" fill="#ff6000" opacity="0.08"/>
+  </g>
+
+  <!-- Bamboo lid on main canister -->
+  <g filter="url(#soft)">
+    <ellipse cx="270" cy="282" rx="88" ry="26" fill="#b98852"/>
+    <rect x="182" y="254" width="176" height="28" rx="14" fill="url(#bambooSide)"/>
+    <ellipse cx="270" cy="254" rx="88" ry="26" fill="url(#bamboo)"/>
+    <ellipse cx="270" cy="252" rx="70" ry="18" fill="#d8b07a"/>
+    <path d="M212 250c18-6 40-6 58 0M282 244c16-4 32-2 44 4" stroke="#a87842" stroke-width="3" opacity="0.5" fill="none"/>
+  </g>
+
+  <!-- Second comparison canister, shorter -->
+  <g filter="url(#shadow)">
+    <ellipse cx="500" cy="540" rx="76" ry="14" fill="#8a7560" opacity="0.3"/>
+    <path d="M436 360c0-12 28-20 64-20s64 8 64 20v160c0 14-28 24-64 24s-64-10-64-24z" fill="url(#ceramic2)"/>
+    <ellipse cx="500" cy="360" rx="64" ry="19" fill="#f5eee2"/>
+    <ellipse cx="500" cy="360" rx="50" ry="13" fill="#e3d8c6"/>
+    <path d="M440 390c14 8 36 12 60 12s46-4 60-12" stroke="#ffffff" stroke-width="5" opacity="0.6" fill="none"/>
+  </g>
+  <g filter="url(#soft)">
+    <ellipse cx="500" cy="344" rx="70" ry="20" fill="#b98852"/>
+    <rect x="430" y="320" width="140" height="24" rx="12" fill="url(#bambooSide)"/>
+    <ellipse cx="500" cy="320" rx="70" ry="20" fill="url(#bamboo)"/>
+    <ellipse cx="500" cy="318" rx="55" ry="13" fill="#d8b07a"/>
+  </g>
+
+  <!-- Spec sheet -->
+  <g filter="url(#shadow)" transform="rotate(-4 880 380)">
+    <rect x="730" y="290" width="300" height="205" rx="12" fill="url(#paper)"/>
+    <rect x="752" y="314" width="120" height="8" rx="4" fill="#ff6000"/>
+    <rect x="752" y="334" width="220" height="6" rx="3" fill="#cfc1a8"/>
+    <rect x="752" y="350" width="190" height="6" rx="3" fill="#cfc1a8"/>
+    <rect x="752" y="374" width="14" height="14" rx="3" fill="none" stroke="#444444" stroke-width="2"/>
+    <rect x="776" y="377" width="150" height="6" rx="3" fill="#d9cbb4"/>
+    <rect x="752" y="400" width="14" height="14" rx="3" fill="none" stroke="#444444" stroke-width="2"/>
+    <rect x="776" y="403" width="180" height="6" rx="3" fill="#d9cbb4"/>
+    <rect x="752" y="426" width="14" height="14" rx="3" fill="none" stroke="#444444" stroke-width="2"/>
+    <rect x="776" y="429" width="130" height="6" rx="3" fill="#d9cbb4"/>
+    <rect x="752" y="452" width="14" height="14" rx="3" fill="#ff6000"/>
+    <path d="M756 459l4 4 8-9" stroke="#ffffff" stroke-width="2" fill="none"/>
+    <rect x="776" y="455" width="160" height="6" rx="3" fill="#d9cbb4"/>
+  </g>
+
+  <!-- Calipers -->
+  <g filter="url(#soft)" transform="rotate(8 560 530)">
+    <rect x="410" y="520" width="330" height="26" rx="6" fill="url(#metal)"/>
+    <rect x="410" y="520" width="330" height="6" rx="3" fill="#ffffff" opacity="0.6"/>
+    <rect x="424" y="502" width="28" height="62" rx="5" fill="url(#metal)"/>
+    <rect x="690" y="502" width="28" height="62" rx="5" fill="url(#metal)"/>
+    <rect x="520" y="508" width="80" height="10" rx="4" fill="#3a3a3a"/>
+    <rect x="530" y="512" width="60" height="3" rx="1.5" fill="#ff6000" opacity="0.8"/>
+    <path d="M440 533h280" stroke="#6d7479" stroke-width="2" opacity="0.5"/>
+  </g>
+
+  <!-- EVA foam packaging insert -->
+  <g filter="url(#shadow)">
+    <rect x="770" y="520" width="250" height="95" rx="14" fill="url(#foam)"/>
+    <rect x="792" y="538" width="80" height="58" rx="10" fill="#1f1f1f"/>
+    <rect x="886" y="538" width="56" height="58" rx="10" fill="#1f1f1f"/>
+    <rect x="954" y="538" width="44" height="58" rx="10" fill="#1f1f1f"/>
+    <path d="M780 530h230" stroke="#ffffff" stroke-width="2" opacity="0.18"/>
+  </g>
+
+  <!-- Small orange swatch / accent -->
+  <g filter="url(#soft)">
+    <rect x="640" y="540" width="96" height="62" rx="8" fill="#fff8ec"/>
+    <rect x="652" y="552" width="72" height="10" rx="4" fill="#ff6000"/>
+    <rect x="652" y="570" width="52" height="6" rx="3" fill="#cfc1a8"/>
+    <rect x="652" y="582" width="62" height="6" rx="3" fill="#cfc1a8"/>
+  </g>
+
+  <!-- Small protective material piece -->
+  <g filter="url(#soft)">
+    <path d="M590 590c16-28 58-38 92-22 24 11 34 34 24 52-10 20-48 28-80 18-26-8-44-30-36-48z" fill="#f2e7d4"/>
+    <path d="M618 592c16 8 38 10 54 4" stroke="#d6c6ab" stroke-width="4" fill="none"/>
+  </g>
+
+  <rect width="1200" height="675" fill="none" stroke="#c9b797" stroke-width="2" opacity="0.35"/>
+</svg>
