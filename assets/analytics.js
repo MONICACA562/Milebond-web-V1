@@ -14,7 +14,7 @@
  *   whatsapp_click  — any wa.me / api.whatsapp.com link
  *   phone_click     — any tel: link
  *   email_click     — any mailto: link
- *   quote_cta_click — links to /free-quote, /contact-us, /tools/
+ *   quote_cta_click — links to /free-quote, /contact-us, /tools/, or #quote
  */
 (function () {
   var GA4_ID = '';      /* e.g. 'G-XXXXXXXXXX' */
@@ -101,7 +101,7 @@
       window.mbTrack('phone_click', base);
     } else if (href.indexOf('mailto:') === 0) {
       window.mbTrack('email_click', base);
-    } else if (/\/(free-quote|contact-us|tools)(\/|$|#|\?)/.test(href)) {
+    } else if (/\/(free-quote|contact-us|tools)(\/|$|#|\?)/.test(href) || /(^|\/)#quote($|[?#])/.test(href)) {
       window.mbTrack('quote_cta_click', base);
     }
   }, true);

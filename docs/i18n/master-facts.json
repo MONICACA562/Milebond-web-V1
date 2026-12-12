@@ -89,7 +89,7 @@
   "qc": {
     "status": "confirmed",
     "first_order": "100% inspection according to the agreed product and inspection requirements.",
-    "repeat_order": "AQL 2.5 sampling where applicable and confirmed with the buyer.",
+    "repeat_order": "Major AQL 2.5 / Minor AQL 4.0 sampling where applicable and confirmed with the buyer; category ICQ criteria apply a tighter CR 0 / MA 1.5 / MI 4.0 acceptance limit.",
     "boundaries": [
       "QC report is not product certification.",
       "Standard inspection is not laboratory testing.",
