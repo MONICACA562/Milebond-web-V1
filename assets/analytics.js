@@ -10,7 +10,7 @@
  *   generate_lead   — quote/inquiry form submitted (form_type: main | inline | modal | tool)
  *   lead_fallback   — /api/inquiry failed, submission sent through FormSubmit instead
  *   quote_modal_open— a CTA opened the on-page quote modal
- *   form_start      — first field focus inside a quote form
+ *   mb_form_start   — first field focus inside a quote form
  *   whatsapp_click  — any wa.me / api.whatsapp.com link
  *   phone_click     — any tel: link
  *   email_click     — any mailto: link
@@ -106,12 +106,14 @@
     }
   }, true);
 
-  /* Form start — first interaction with any quote form on the page. */
+  /* Form start — first interaction with any quote form on the page.
+   * Sent as mb_form_start (not form_start) so it never collides with GA4
+   * Enhanced Measurement's automatic form_start event. */
   document.addEventListener('focusin', function (e) {
     var form = e.target && e.target.closest ? e.target.closest('form[data-quote-form]') : null;
     if (!form || form.getAttribute('data-mb-start')) return;
     form.setAttribute('data-mb-start', '1');
-    window.mbTrack('form_start', {
+    window.mbTrack('mb_form_start', {
       form_type: form.getAttribute('data-form-type') || 'quote',
       page_path: path()
     });
