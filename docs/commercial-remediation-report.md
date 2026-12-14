@@ -14,25 +14,25 @@ URL-level evidence: [`commercial-url-inventory.md`](./commercial-url-inventory.m
 
 | Measure | Result |
 | --- | --- |
-| Public HTML files discovered | 436 |
-| Unique public canonical URLs | 328 |
-| URLs in `sitemap.xml` | 325 |
+| Public HTML files discovered | 437 |
+| Unique public canonical URLs | 329 |
+| URLs in `sitemap.xml` | 326 |
 | Languages published | English (`en`), German (`de`) |
 | Live German pages | `/de/`, `/de/services/kitting-assembly` (both indexable); `/de/thank-you` is noindex by design |
 | Service pages | 10 |
 | QC checklist category pages | 42 |
 | Product / category pages | 206 files |
-| Blog articles | 37 (plus the blog index) |
+| Blog articles | 38 (plus the blog index) |
 | Case studies | 7 |
 | Solutions pages | 4 |
 | Tools | 4 |
 | Staging-preview files | 108, all canonicalised to live product pages |
-| Legacy URLs / redirect rules | 134 |
+| Legacy URLs / redirect rules | 125 in `_redirects` + 9 in `functions/_middleware.js` |
 | URLs removed or noindexed in this remediation | 0 |
 | Pages corrected in place | 8 |
-| Production page URLs verified | 328 unique canonical pages, all HTTP 200 |
-| Production redirect rules verified | 121 concrete rules returned 301; 9 returned 404 (deployment pending); 4 wildcards are not directly testable |
-| URLs not fully verified | 9 pending-deployment redirects, 4 wildcard redirects, Cloudflare Pages deployment settings |
+| Production page URLs verified | 329 unique canonical pages, all HTTP 200 |
+| Production redirect rules verified | 121 `_redirects` rules returned 301; 9 middleware redirects returned 301; 4 wildcards are not directly testable |
+| URLs not fully verified | 4 wildcard redirects, Cloudflare Pages deployment settings |
 
 No discovered URL was silently omitted. The full field-level table is in [`commercial-url-inventory.md`](./commercial-url-inventory.md).
 
@@ -106,10 +106,10 @@ node scripts/check-facts.mjs
 Result:
 
 ```
-pages scanned: 328
+pages scanned: 329
 live locales: en, de
-checks: 1748
-JSON-LD blocks parsed: 392
+checks: 1765
+JSON-LD blocks parsed: 395
 outdated current claims: 0
 historical/competitor references to review: 8
 Result: 0 error(s), 8 warning(s)
@@ -127,10 +127,11 @@ New automated coverage added in this round:
 8. The Master Policy must retain the zero-defect caveat, the one-carton prohibition and the no-fixed-free-storage rule.
 9. Page-specific guards cover the corrected private-label blog, Amazon seller blog, how-to-source blog, Amazon brand management, private-label OEM and all-products pages.
 10. Positive self-tests prove each new rule detects a known conflicting sample; negative controls prove approved wording passes.
+11. The validator fails if any of the nine middleware-handled legacy redirects reappears in `_redirects` or is missing from `functions/_middleware.js`.
 
 ### C.2 Structured data
 
-- All **392 JSON-LD blocks across 328 published pages** parse as valid JSON and carry `@context` plus `@type`/`@graph`.
+- All **395 JSON-LD blocks across 329 published pages** parse as valid JSON and carry `@context` plus `@type`/`@graph`.
 - The validator now fails if any JSON-LD block becomes invalid or loses its context/type.
 - No JSON-LD block was removed or duplicated.
 
@@ -149,21 +150,21 @@ New automated coverage added in this round:
 
 ## D. Production verification
 
-Method: live HTTP requests to `https://www.milebond.com` on 2026-12-08, with manual redirect handling. Status, canonical, robots and title were read from the response body, not from search snippets or local files.
+Method: live HTTP requests to `https://www.milebond.com` on 2026-12-08, re-run on 2026-12-09 after deployment, with manual redirect handling. Status, canonical, robots and title were read from the response body, not from search snippets or local files.
 
 ### D.1 Page status, canonical and indexability
 
 | Result | Count |
 | --- | --- |
-| Unique canonical page URLs requested | 328 |
-| HTTP 200 | 328 |
-| Self-referencing canonical | 325 |
-| Sitemap URLs present and 200 | 325 / 325 |
-| Indexable sitemap URLs | 325 / 325 |
+| Unique canonical page URLs requested | 329 |
+| HTTP 200 | 329 |
+| Self-referencing canonical | 328 |
+| Sitemap URLs present and 200 | 326 / 326 |
+| Indexable sitemap URLs | 326 / 326 |
 | Noindex by design | 2 (`/thank-you`, `/de/thank-you`) |
 | Error page | 1 (`/404`, noindex) |
 
-Production `sitemap.xml` contains 325 URLs, no legacy `/services/products/*` entries, no `/pricing` alias and no redirected pages.
+Production `sitemap.xml` contains 326 URLs, no legacy `/services/products/*` entries, no `/pricing` alias and no redirected pages.
 
 ### D.2 Key commercial pages
 
@@ -179,23 +180,23 @@ Production `sitemap.xml` contains 325 URLs, no legacy `/services/products/*` ent
 | `/how-it-works` | 200 | No 3–8%; no 3–4% |
 | `/de/` | 200 | No 3–8%; no USD 100 minimum; German fee facts consistent |
 
-### D.3 Changed pages in production
+### D.3 Changed pages deployed and verified
 
-The 8 corrected pages are **not yet deployed**. Production still serves the previous build. Verbatim evidence for the private-label blog:
+After PR #4 was merged (squash `9e456808`) and deployed, the 8 corrected pages were re-verified in production on 2026-12-09. The private-label blog now returns **0 occurrences** of `six-step`, `8,731`, `first-pass`, `free warehousing` and `zero defects`; its live meta description is the new project-scoped QC text:
 
 ```
-PROD META: Private label sourcing from China with six-step quality control: 31% cost reduction, a 201→304 steel upgrade and reviews from 4.5 to 4.8.
-six-step: 36 | 8,731: 6 | first-pass: 6 | free warehous: 2 | zero defects: 4
+PROD META: Private label sourcing from China with end-to-end quality control scoped per project: material and sample checks, in-line inspection, AQL 2.5 final inspection and packaging checks. MOQ is confirmed per product.
+six-step: 0 | 8,731: 0 | first-pass: 0 | free warehous: 0 | zero defects: 0
 ```
 
-Therefore these pages are recorded as **PASS at source / PENDING DEPLOYMENT**, not PASS. They must be re-verified after an approved deployment.
+The 8 corrected pages are recorded as **PASS (deployed and verified)**.
 
 ### D.4 Redirects
 
 | Result | Count |
 | --- | --- |
-| Concrete rules returning the expected 301 | 121 |
-| Concrete rules returning 404 | 9 |
+| Concrete `_redirects` rules returning 301 | 121 |
+| Middleware redirects returning 301 | 9 |
 | Wildcard rules not directly testable | 4 |
 
 Verified examples:
@@ -209,8 +210,23 @@ Verified examples:
 - `/quality-control/` → `301 /services/quality-control/`
 - `/case-studies/` → `301 /case-studies`
 - `/index-legacy.html` → `301 /`
+- `/products/usb-c-pd-fast-charger-20w.html` → `301 /products/electronics/usb-c-pd-fast-charger-20w/`
 
-The 9 failures are the last nine legacy flat product redirects in `_redirects` (from `/products/usb-c-pd-fast-charger-20w.html` to `/products/yoga-resistance-bands-latex-loop-set.html`). After the merge and production deployment they still returned 404, which identified a Cloudflare Pages per-deployment `_redirects` cap: rules beyond the cap are silently ignored. The 9 URLs have been moved to `functions/_middleware.js`, `_redirects` now contains 125 rules, and a commented list in `_redirects` records the move. The fix is recorded as **PENDING DEPLOYMENT VERIFICATION**, not PASS.
+The 9 failures are the last nine legacy flat product redirects in `_redirects` (from `/products/usb-c-pd-fast-charger-20w.html` to `/products/yoga-resistance-bands-latex-loop-set.html`). After the merge and production deployment they still returned 404, which identified a Cloudflare Pages per-deployment `_redirects` cap: rules beyond the cap are silently ignored. The 9 URLs were moved to `functions/_middleware.js`, `_redirects` now contains 125 rules, and a commented list in `_redirects` records the move. PR #5 (squash `d84e07cc`) deployed the fix, and production was re-verified on 2026-12-09: **all nine URLs return 301 to the correct product pages. PASS.**
+
+Verified middleware redirects:
+
+```
+/products/usb-c-pd-fast-charger-20w.html            -> /products/electronics/usb-c-pd-fast-charger-20w/
+/products/uv-led-nail-lamp.html                     -> /products/beauty-tools/uv-led-nail-lamp/
+/products/watercolor-paint-set-12-colors.html       -> /products/arts-crafts/watercolor-paint-set-12-colors/
+/products/waterproof-shower-curtain.html            -> /products/health-household/waterproof-shower-curtain/
+/products/wireless-charger-pad-15w.html             -> /products/electronics/wireless-charger-pad-15w/
+/products/wireless-earbuds-tws-with-charging-case.html -> /products/electronics/wireless-earbuds-tws-with-charging-case/
+/products/womens-thin-belt.html                     -> /products/clothing-shoes-jewelry/womens-thin-belt/
+/products/wooden-dominoes-set-colorful-blocks.html  -> /products/toys-games/wooden-dominoes-set-colorful-blocks/
+/products/yoga-resistance-bands-latex-loop-set.html -> /products/sports-outdoors/yoga-resistance-bands-latex-loop-set/
+```
 
 ### D.5 Multilingual verification
 
@@ -251,7 +267,7 @@ Assessment:
 
 - Branch protection is real, not documentary. Direct pushes, force pushes and deletion are blocked on `main`; the commercial check is required and strict.
 - The remaining gap is that required approvals are 0. In a single-owner repository GitHub does not allow self-approval, so a collaborator with write access could open and merge a PR once `check` passes. Owner approval therefore remains procedural through `commercial-policy-change-control.md`, not enforced by a second GitHub reviewer.
-- Deployment protection cannot be marked fully complete because the Cloudflare Pages project configuration was not accessible. The 9 stale redirects revealed a per-deployment redirect cap; they are now handled in `functions/_middleware.js` and await deployment verification.
+- Deployment protection cannot be marked fully complete because the Cloudflare Pages project configuration was not accessible. The 9 stale redirects revealed a per-deployment redirect cap; they are now handled in `functions/_middleware.js` and were verified in production (301).
 
 ---
 
@@ -306,19 +322,19 @@ Temporary inventory and verification scripts were removed before completion; onl
 
 | Condition | Status |
 | --- | --- |
-| 1. Every discovered public URL inventoried and classified | PASS — 436 files / 328 canonical URLs in the inventory |
-| 2. All current commercial pages use approved policies | PASS at source; 8 changed pages pending deployment |
+| 1. Every discovered public URL inventoried and classified | PASS — 437 files / 329 canonical URLs |
+| 2. All current commercial pages use approved policies | PASS — 8 corrected pages deployed and verified |
 | 3. All published language versions consistent | PASS — en/de checked |
-| 4. Blogs and historical pages no longer create misleading standard commitments | PASS at source; production old build pending deployment |
-| 5. Metadata and structured data free of conflicting commercial claims | PASS at source; production old build pending deployment |
+| 4. Blogs and historical pages no longer create misleading standard commitments | PASS — deployed and verified in production |
+| 5. Metadata and structured data free of conflicting commercial claims | PASS — deployed and verified in production |
 | 6. One authoritative policy source exists | PASS — master policy + shared JSON |
-| 7. Automated validation detects conflicting changes | PASS — 1,748 checks including 392 JSON-LD blocks, new global blockers |
-| 8. Conflicting changes fail release checks | PASS in workflow definition; remote CI run UNVERIFIED (no PR created) |
+| 7. Automated validation detects conflicting changes | PASS — 1,765 checks including 395 JSON-LD blocks, new global blockers |
+| 8. Conflicting changes fail release checks | PASS — PR #4 and PR #5 CI `check` succeeded; `main` push check succeeded |
 | 9. Owner approval mandatory for policy changes | PASS procedurally; GitHub required approvals = 0 |
 | 10. Branch protection actually enabled and effective | PASS for direct push/force-push/deletion; approval requirement partial |
 | 11. Production deployment cannot bypass the protected release path | PARTIALLY VERIFIED — Cloudflare Pages settings UNVERIFIED |
-| 12. Production HTML and redirects independently verified | PASS for 325 sitemap pages; 9 legacy redirects moved to middleware, re-verify after deployment |
-| 13. Build and tests pass | Local validator PASS; remote CI UNVERIFIED |
-| 14. No unresolved P0 commercial conflicts remain | PASS in source; production deployment pending |
+| 12. Production HTML and redirects independently verified | PASS — 326 sitemap pages; 9 legacy redirects verified 301 via middleware |
+| 13. Build and tests pass | PASS — local validator and GitHub Actions `check` succeeded |
+| 14. No unresolved P0 commercial conflicts remain | PASS — deployed and verified in production |
 
-This is not a 100% completion claim. The source-level remediation and automated controls are complete, but the corrected pages are not live until an approved deployment, and the Cloudflare deployment path could not be verified from this environment.
+This is not a 100% completion claim. The source remediation, deployment and automated controls are complete; the Cloudflare Pages project settings remain unverified from this environment, and required GitHub approvals remain 0 in the single-owner repository.
