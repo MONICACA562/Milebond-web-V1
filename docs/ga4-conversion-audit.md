@@ -111,3 +111,24 @@ No event was removed and no tracking logic was changed beyond the above. No anal
 6. If feasible, add a hidden field or CRM note capturing country and landing page on the lead record.
 
 Until these checks are completed, no claim is made about live event volume, duplicate counts or Key Event status.
+
+---
+
+## 8. Addendum — 2026-12-14: `form_start` duplicate resolved
+
+The duplicate risk described in §3 item 2 and §6 has been resolved in code.
+
+- The custom event now fires as **`mb_form_start`** instead of `form_start` (`assets/analytics.js` L116), so it can no longer collide with GA4 Enhanced Measurement's automatic `form_start`.
+- Dedupe behaviour is unchanged: `data-mb-start` still limits the event to one per form.
+- `mbTrack` still forwards the event name to gtag unchanged; no other tracking logic was altered.
+
+Impact:
+
+- `form_start` in GA4 now represents only the automatic Enhanced Measurement event.
+- Reports built on `form_start` should switch to `mb_form_start`; historical `form_start` volume does not continue under the new name.
+- If Enhanced Measurement's form interaction is disabled, `mb_form_start` is the only form-start signal.
+- `generate_lead` remains the Key Event; `form_start` and `mb_form_start` must not be marked as one.
+
+Commit: `398186b6` (PR #26, merge commit `93e1d2ae`).
+
+§7 items 2 and 3 are still open and still need GA4 admin access: the Enhanced Measurement setting, and a DebugView check that `mb_form_start` fires once per form.
