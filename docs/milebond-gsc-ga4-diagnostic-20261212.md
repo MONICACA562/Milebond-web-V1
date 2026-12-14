@@ -343,3 +343,22 @@ Do not combine page engagement, contact intent, form starts and successful leads
 | Files modified this round | None; this report is the only new file |
 | Test harness | Temporary local Playwright script; not committed |
 | Production deployment | None |
+
+---
+
+## 附录 — 2026-12-14 修复记录：`form_start` 重复计数
+
+本文档 PART C 记录的「`form_start` 可能与 GA4 增强衡量自动事件重复」风险已在代码侧修复。
+
+- 自定义事件由 `form_start` 改名为 `mb_form_start`（`assets/analytics.js` L116），不再与增强衡量的自动 `form_start` 同名。
+- 去重逻辑不变：`data-mb-start` 仍保证每个表单只发一次。
+- `mbTrack` 仍原样透传事件名给 gtag，其余埋点逻辑未改动。
+
+影响：
+
+- GA4 中的 `form_start` 之后只代表增强衡量自动事件；基于 `form_start` 的自定义报表需切换到 `mb_form_start`。
+- 历史 `form_start` 数据与新事件名不连续。
+- 若增强衡量的表单互动为关闭状态，则 `mb_form_start` 是唯一的表单开始信号。
+- `generate_lead` 仍为唯一 Key Event，不要将 `form_start` 或 `mb_form_start` 标为关键事件。
+
+提交：`398186b6`（PR #26，合并提交 `93e1d2ae`）。PART F 中「DebugView 验证重复 `form_start`」一项仍需 GA4 后台权限，尚未执行 —— 验证目标相应改为确认 `mb_form_start` 每个表单只触发一次。
